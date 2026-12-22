@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#171126">
-<title>Stand Chess — JoJo Edition V43</title>
+<title>Stand Chess — JoJo Edition V45</title>
 <style>
 :root{--green:#2e7d32;--light:#dcedc8;--dark:#689f38;--gold:#ffd600;--purple:#512da8}
 *{box-sizing:border-box} body{margin:0;padding:14px 11px 28px;min-height:100vh;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at top,#f1f8e9,#c5e1a5);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1b5e20;transition:background .5s,filter .5s}
@@ -598,6 +598,8 @@ body.time-stop .boardwrap{filter:none!important;box-shadow:0 0 0 3px #f7d36f!imp
 .stchips .passive-chip input:checked+span{background:linear-gradient(110deg,#8b6977,#78627f)!important;border-color:#d3b781!important;color:#fff2db!important}
 </style>
 
+
+
 </head>
 <body>
 <!--
@@ -640,7 +642,7 @@ Use music and sound files you have permission to use, especially before publishi
 -->
 
 <section id="menu" class="screen card">
-  <div style="text-align:center"><div class="logo">STAND CHESS • JOJO EDITION V43</div><h1>STAND CHESS</h1><p class="sub">BATTLE OF THE STANDS</p></div>
+  <div style="text-align:center"><div class="logo">STAND CHESS • JOJO EDITION V45</div><h1>STAND CHESS</h1><p class="sub">BATTLE OF THE STANDS</p></div>
   <button id="accountOpen" class="menu-btn account-menu-btn">Аккаунт</button>
   <button id="playMenuBtn" class="menu-btn play-menu-btn" type="button" aria-expanded="false" aria-controls="playModePanel">Играть</button>
   <div id="playModePanel" class="play-mode-panel" hidden>
@@ -1792,7 +1794,7 @@ function scanForTranslation(root,capture=true){
 }
 function applyLanguage(language){
  activeLanguage=language==='en'?'en':'ru';cfg.lang=activeLanguage;document.documentElement.lang=activeLanguage;
- document.title='Stand Chess — JoJo Edition V43';
+ document.title='Stand Chess — JoJo Edition V45';
  scanForTranslation(document.body,false);
  const langSelect=$('cfgLanguage');if(langSelect)langSelect.value=activeLanguage;
 }
@@ -1858,7 +1860,7 @@ function lobbyPeople(){if(!onlineLobby)return [];const state=onlineLobby.presenc
 function renderLobbyPeople(){const el=$('onlinePlayers');if(!el)return;const people=lobbyPeople();el.innerHTML='';if(!people.length){el.textContent='Пока список пуст.';return;}people.slice(0,12).forEach(p=>{const row=document.createElement('div');row.className='online-player';row.innerHTML=`<span class="avatar"><img alt=""></span><span class="nick"></span><span class="waiting">Ожидает</span>`;const img=row.querySelector('.avatar img');img.src=avatarUrl(p.avatar);img.alt=avatarById(p.avatar).name;row.querySelector('.nick').textContent=p.nickname;el.appendChild(row);});}
 function getPresenceMetas(){if(!onlineLobby)return [];return Object.values(onlineLobby.presenceState()).flat().map(profileFromPresence).filter(p=>p.id&&p.id!==onlineUserId&&p.waiting)}
 function makeQuickRoom(ids){return 'q'+ids.slice().sort().map(x=>x.replace(/[^a-z0-9]/gi,'').slice(0,12)).join('').slice(0,20).toLowerCase()}
-async function connectLobby(){if(!initOnlineClient())return false;if(onlineLobby)return true;onlineStatus('Подключаемся к лобби…');onlineLobby=supabaseClient.channel('stand-chess-public-lobby',{config:{private:false,presence:{key:onlineUserId},broadcast:{self:false,ack:true}}});onlineLobby.on('presence',{event:'sync'},()=>{renderLobbyPeople();tryQuickPair()}).on('broadcast',{event:'match_found'},({payload})=>{if(!onlineSearching||!payload||!Array.isArray(payload.ids)||!payload.ids.includes(onlineUserId))return;onlineMatching=true;onlineSearching=false;const ids=payload.ids.slice().sort();onlineColor=ids[0]===onlineUserId?'w':'b';onlineProfiles=payload.profiles||{};if(payload.matchOptions)applyMatchOptionsV37(payload.matchOptions);enterOnlineRoom(payload.room,onlineColor,onlineColor==='w',onlineProfiles)});return await new Promise(resolve=>{let finished=false;onlineLobby.subscribe(async status=>{if(status==='SUBSCRIBED'&&!finished){finished=true;await onlineLobby.track({userId:onlineUserId,nickname:onlineProfile.nickname,avatar:onlineProfile.avatar,waiting:false,joinedAt:Date.now()});onlineStatus('Подключено к лобби. Можно искать соперника или создать комнату.','good');renderLobbyPeople();resolve(true)}else if((status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED')&&!finished){finished=true;onlineStatus('Не удалось подключиться к Supabase Realtime ('+status+'). Проверь настройки проекта.','bad');resolve(false)}})})}
+async function connectLobby(){if(!initOnlineClient())return false;if(onlineLobby)return true;onlineStatus('Подключаемся к лобби…');onlineLobby=supabaseClient.channel('stand-chess-public-lobby',{config:{private:false,presence:{key:onlineUserId},broadcast:{self:false,ack:true}}});onlineLobby.on('presence',{event:'sync'},()=>{renderLobbyPeople();tryQuickPair()}).on('broadcast',{event:'match_found'},({payload})=>{if(!onlineSearching||!payload||!Array.isArray(payload.ids)||!payload.ids.includes(onlineUserId))return;onlineMatching=true;onlineSearching=false;const ids=payload.ids.slice().sort();onlineColor=ids[0]===onlineUserId?'w':'b';onlineProfiles=payload.profiles||{};if(payload.matchOptions)applyMatchOptionsV37(payload.matchOptions);enterOnlineRoom(payload.room,onlineColor,onlineColor==='w',onlineProfiles)}).on('broadcast',{event:'direct_join_request'},({payload})=>{acceptDirectJoinV45(payload)}).on('broadcast',{event:'direct_join_accept'},({payload})=>{if(!pendingDirectJoinV45||payload?.requestId!==pendingDirectJoinV45.requestId)return;clearTimeout(pendingDirectJoinV45.timer);const resolve=pendingDirectJoinV45.resolve;pendingDirectJoinV45=null;resolve({accepted:true,...payload})}).on('broadcast',{event:'direct_join_reject'},({payload})=>{if(!pendingDirectJoinV45||payload?.requestId!==pendingDirectJoinV45.requestId)return;clearTimeout(pendingDirectJoinV45.timer);const resolve=pendingDirectJoinV45.resolve;pendingDirectJoinV45=null;resolve({accepted:false,reason:payload.reason||'Игрок уже не ожидает.'})});return await new Promise(resolve=>{let finished=false;onlineLobby.subscribe(async status=>{if(status==='SUBSCRIBED'&&!finished){finished=true;await onlineLobby.track({userId:onlineUserId,nickname:onlineProfile.nickname,avatar:onlineProfile.avatar,waiting:false,joinedAt:Date.now(),matchOptions:typeof currentMatchOptionsV37==='function'?currentMatchOptionsV37():null});onlineStatus('Подключено к лобби. Можно искать соперника или создать комнату.','good');renderLobbyPeople();resolve(true)}else if((status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED')&&!finished){finished=true;onlineStatus('Не удалось подключиться к Supabase Realtime ('+status+'). Проверь настройки проекта.','bad');resolve(false)}})})}
 async function openOnlinePanel(){saveOnlineProfile();$('setup').style.display='none';$('onlinePanel').style.display='block';$('fatal').style.display='none';if(!initOnlineClient(false))return;await connectLobby();const queryRoom=new URLSearchParams(location.search).get('room');if(queryRoom){$('onlineRoomCode').value=queryRoom.toUpperCase();onlineStatus('Найден код комнаты в ссылке. Нажми «Войти в комнату».','good')}}
 async function tryQuickPair(){if(!onlineSearching||onlineMatching||!onlineLobby)return;const candidates=getPresenceMetas().sort((a,b)=>(a.joinedAt-b.joinedAt)||a.id.localeCompare(b.id));if(!candidates.length)return;const candidate=candidates[0];/* Deterministic lower-id initiator prevents both waiting clients from choosing different opponents. */if(onlineUserId.localeCompare(candidate.id)>=0)return;onlineMatching=true;onlineStatus('Соперник найден: '+candidate.nickname+'. Создаём партию…','good');const ids=[onlineUserId,candidate.id].sort();const room=makeQuickRoom(ids);const profiles={[onlineUserId]:{nickname:onlineProfile.nickname,avatar:onlineProfile.avatar},[candidate.id]:{nickname:candidate.nickname,avatar:candidate.avatar}};await onlineLobby.track({userId:onlineUserId,nickname:onlineProfile.nickname,avatar:onlineProfile.avatar,waiting:false,joinedAt:Date.now()});await onlineLobby.send({type:'broadcast',event:'match_found',payload:{ids,room,profiles}});onlineSearching=false;onlineColor='w';onlineProfiles=profiles;enterOnlineRoom(room,'w',true,profiles)}
 async function startOnlineSearch(){saveOnlineProfile();if(!await connectLobby())return;onlineSearching=true;onlineMatching=false;onlineStatus('Ищем соперника… Не закрывай эту вкладку.');$('onlineCancelSearch').style.display='block';$('onlineFind').disabled=true;await onlineLobby.track({userId:onlineUserId,nickname:onlineProfile.nickname,avatar:onlineProfile.avatar,waiting:true,joinedAt:Date.now()});renderLobbyPeople();tryQuickPair()}
@@ -1954,7 +1956,72 @@ function applyMatchOptionsV37(o){if(!o)return;cfg.clock=String(o.clock||'0');$('
 function sameMatchOptionsV37(a,b){if(!a||!b)return false;const aa=currentMatchOptionsFromV37(a),bb=currentMatchOptionsFromV37(b);return aa.clock===bb.clock&&aa.standMode===bb.standMode&&aa.stands.join(',')===bb.stands.join(',');}
 function currentMatchOptionsFromV37(o){return {clock:String(o.clock||'0'),standMode:o.standMode==='single'?'single':'all',stands:[...(o.stands||[])].sort()};}
 function updateMatchSummariesV37(){const text=matchSummaryV37();const setup=$('setupMatchSummary');if(setup)setup.textContent='Настройки партии: '+text;const online=$('onlineMatchSummary');if(online)online.textContent='Настройки поиска: '+text+'. Соперники подбираются с такими же настройками.';}
-function renderLobbyPeopleV37(){const el=$('onlinePlayers');if(!el)return;const people=lobbyPeople();el.replaceChildren();if(!people.length){const p=document.createElement('div');p.className='online-empty';p.textContent=onlineSearching?'Ты в очереди. Пока других игроков нет — поиск продолжается.':'Пока никого нет в лобби.';el.appendChild(p);return;}people.slice(0,12).forEach(p=>{const row=document.createElement('div');row.className='online-player';const avatar=document.createElement('span');avatar.className='avatar';const img=document.createElement('img');img.src=avatarUrl(p.avatar);img.alt=avatarById(p.avatar).name;avatar.appendChild(img);const copy=document.createElement('span');copy.className='online-player-copy';const nick=document.createElement('span');nick.className='nick';nick.textContent=p.nickname;const settings=document.createElement('span');settings.className='player-settings';settings.textContent=p.matchOptions?matchSummaryV37(p.matchOptions):'Настройки не указаны';copy.append(nick,settings);const waiting=document.createElement('span');waiting.className='waiting';waiting.textContent='Ожидает';row.append(avatar,copy,waiting);el.appendChild(row);});}
+let pendingDirectJoinV45=null;
+function renderLobbyPeopleV37(){
+ const el=$('onlinePlayers');if(!el)return;const people=lobbyPeople();el.replaceChildren();
+ if(!people.length){const p=document.createElement('div');p.className='online-empty';p.textContent=onlineSearching?'Ты в очереди. Пока других игроков нет — поиск продолжается.':'Пока никого нет в лобби.';el.appendChild(p);return;}
+ people.slice(0,12).forEach(p=>{
+  const row=document.createElement('button');row.type='button';row.className='online-player online-player-join';row.dataset.playerId=p.id;
+  row.setAttribute('aria-label','Присоединиться к игроку '+p.nickname+'. Настройки его партии применятся автоматически.');
+  const avatar=document.createElement('span');avatar.className='avatar';const img=document.createElement('img');img.src=avatarUrl(p.avatar);img.alt=avatarById(p.avatar).name;avatar.appendChild(img);
+  const copy=document.createElement('span');copy.className='online-player-copy';
+  const nick=document.createElement('span');nick.className='nick';nick.textContent=p.nickname;
+  const settings=document.createElement('span');settings.className='player-settings';settings.textContent=p.matchOptions?matchSummaryV37(p.matchOptions):'Настройки не указаны';
+  const hint=document.createElement('span');hint.className='online-player-hint';hint.textContent='Нажми, чтобы присоединиться';
+  copy.append(nick,settings,hint);
+  const waiting=document.createElement('span');waiting.className='waiting';waiting.textContent='Войти →';
+  row.append(avatar,copy,waiting);el.appendChild(row);
+ });
+ el.onclick=e=>{const row=e.target.closest('button[data-player-id]');if(!row||!el.contains(row))return;joinWaitingPlayerV45(row.dataset.playerId);};
+}
+async function declineDirectJoinV45(payload,reason){
+ try{if(onlineLobby)await onlineLobby.send({type:'broadcast',event:'direct_join_reject',payload:{requestId:payload.requestId,requesterId:payload.requesterId,targetId:payload.targetId,reason}})}catch(e){console.warn('Could not decline direct lobby join:',e)}
+}
+async function acceptDirectJoinV45(payload){
+ if(!payload||payload.targetId!==onlineUserId)return;
+ const room=String(payload.room||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+ if(!payload.requestId||!payload.requesterId||room.length<6||room.length>10)return;
+ if(!onlineSearching||onlineMatching||mode==='online'||!onlineLobby){await declineDirectJoinV45(payload,'Игрок уже не ожидает соперника. Обнови список и попробуй другого игрока.');return;}
+ const options=currentMatchOptionsV37();
+ const profiles={
+  [onlineUserId]:{nickname:onlineProfile.nickname,avatar:onlineProfile.avatar},
+  [payload.requesterId]:{nickname:String(payload.requesterProfile?.nickname||'Игрок').slice(0,18),avatar:avatarId(payload.requesterProfile?.avatar)}
+ };
+ onlineMatching=true;onlineSearching=false;$('onlineCancelSearch').style.display='none';$('onlineFind').disabled=false;
+ try{
+  await onlineLobby.track({userId:onlineUserId,nickname:onlineProfile.nickname,avatar:onlineProfile.avatar,waiting:false,joinedAt:Date.now(),matchOptions:options});
+  onlineColor='w';onlineProfiles=profiles;
+  await enterOnlineRoom(room,'w',true,profiles);
+  await onlineLobby.send({type:'broadcast',event:'direct_join_accept',payload:{requestId:payload.requestId,requesterId:payload.requesterId,targetId:onlineUserId,room,profiles,matchOptions:options}});
+  onlineStatus('Соперник подключается. Настройки партии сохранены за тобой.','good');
+ }catch(err){onlineMatching=false;onlineSearching=true;await declineDirectJoinV45(payload,'Не удалось открыть комнату: '+(err.message||err));console.error('Direct lobby host error:',err);}
+}
+async function joinWaitingPlayerV45(playerId){
+ if(!onlineLobby||pendingDirectJoinV45||onlineMatching||mode==='online')return;
+ const target=lobbyPeople().find(p=>p.id===playerId&&p.waiting);
+ if(!target){onlineStatus('Этот игрок уже не ожидает. Обнови список и выбери другого.','bad');renderLobbyPeopleV37();return;}
+ if(onlineSearching)stopOnlineSearch();
+ saveOnlineProfile();
+ const requestId=uuid(),room=randomRoomCode();
+ onlineMatching=true;$('onlineFind').disabled=true;onlineStatus('Отправляем запрос игроку '+target.nickname+'… Его настройки партии будут применены автоматически.');
+ const responsePromise=new Promise(resolve=>{
+  const timer=setTimeout(()=>{if(pendingDirectJoinV45?.requestId!==requestId)return;pendingDirectJoinV45=null;resolve({accepted:false,reason:'Игрок не ответил. Возможно, он уже вышел из ожидания или использует старую версию игры.'})},12000);
+  pendingDirectJoinV45={requestId,timer,resolve};
+ });
+ try{
+  const sent=await onlineLobby.send({type:'broadcast',event:'direct_join_request',payload:{requestId,requesterId:onlineUserId,targetId:target.id,room,requesterProfile:{nickname:onlineProfile.nickname,avatar:onlineProfile.avatar}}});
+  if(sent?.status&&sent.status!=='ok'&&sent.status!=='success')throw new Error('Supabase не доставил запрос ('+sent.status+').');
+ }catch(err){if(pendingDirectJoinV45?.requestId===requestId){clearTimeout(pendingDirectJoinV45.timer);pendingDirectJoinV45=null;}onlineMatching=false;$('onlineFind').disabled=false;onlineStatus('Не удалось отправить запрос: '+(err.message||err),'bad');return;}
+ const response=await responsePromise;
+ if(!response.accepted){onlineMatching=false;$('onlineFind').disabled=false;onlineStatus(response.reason||'Игрок не смог принять подключение.','bad');return;}
+ try{
+  if(response.matchOptions)applyMatchOptionsV37(response.matchOptions);
+  onlineProfiles=response.profiles||{[target.id]:{nickname:target.nickname,avatar:target.avatar},[onlineUserId]:{nickname:onlineProfile.nickname,avatar:onlineProfile.avatar}};
+  onlineColor='b';onlineMatching=true;
+  onlineStatus('Подключаемся к '+target.nickname+'… Применяем настройки его партии.','good');
+  await enterOnlineRoom(response.room||room,'b',false,onlineProfiles);
+ }catch(err){onlineMatching=false;$('onlineFind').disabled=false;onlineStatus('Не удалось войти в комнату: '+(err.message||err),'bad');console.error('Direct lobby join error:',err);}
+}
 renderLobbyPeople=renderLobbyPeopleV37;
 
 const v37OpenSetup=openSetup;
@@ -3128,6 +3195,156 @@ body.pvp #abilityPrompt.show{
  }
 })();
 </script>
+
+<style id="v44-game-header-and-menu-feedback">
+/* V44: keep the opponent profile in the open space between navigation and game controls. */
+#game .gamebar{
+ display:grid!important;
+ grid-template-columns:minmax(76px,max-content) minmax(0,1fr) max-content!important;
+ grid-template-rows:auto auto!important;
+ grid-template-areas:"back opponent actions" "mode mode mode"!important;
+ align-items:center!important;
+ justify-items:stretch!important;
+ gap:7px 12px!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ margin:0 0 5px!important;
+}
+#game .gamebar>#back{
+ grid-area:back!important;justify-self:start!important;align-self:center!important;
+ min-width:0!important;width:auto!important;max-width:100%!important;
+ white-space:nowrap!important;padding:8px 11px!important;
+}
+#game .gamebar>.gamebar-actions{
+ grid-area:actions!important;justify-self:end!important;align-self:center!important;
+ display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+ justify-content:flex-end!important;gap:6px!important;
+ width:auto!important;min-width:0!important;max-width:100%!important;
+}
+#game .gamebar .gamebar-actions .small{
+ flex:0 0 auto!important;white-space:nowrap!important;overflow-wrap:normal!important;
+ min-height:37px!important;height:37px!important;padding:6px 9px!important;
+ font-size:.72rem!important;line-height:1.1!important;
+}
+#game .gamebar .gamebar-actions .game-gear{
+ width:38px!important;min-width:38px!important;flex:0 0 38px!important;padding:4px!important;
+}
+#game .gamebar>#gameOpponentStrip{
+ grid-area:opponent!important;justify-self:center!important;align-self:center!important;
+ width:fit-content!important;min-width:0!important;max-width:100%!important;
+ box-sizing:border-box!important;overflow:visible!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:9px!important;padding:6px 12px!important;
+ border:1px solid #88717d!important;border-radius:12px!important;
+ background:linear-gradient(120deg,#4a3949,#342b40)!important;
+ color:#f0e2ce!important;
+}
+#game .gamebar>#gameOpponentStrip:empty{display:none!important;}
+#game .gamebar .game-opponent-strip .opponent-avatar,
+#game .gamebar .bot-stand-avatar{
+ width:38px!important;height:38px!important;flex:0 0 38px!important;
+ border-radius:50%!important;overflow:hidden!important;
+}
+#game .gamebar .game-opponent-strip .opponent-avatar img,
+#game .gamebar .bot-stand-avatar img{
+ display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
+}
+#game .gamebar .game-opponent-strip .opponent-copy{
+ display:block!important;min-width:0!important;width:auto!important;max-width:min(34vw,320px)!important;
+ overflow:visible!important;text-align:left!important;
+}
+#game .gamebar .game-opponent-strip .opponent-name{
+ display:block!important;max-width:100%!important;overflow:visible!important;
+ text-overflow:clip!important;white-space:normal!important;overflow-wrap:anywhere!important;
+ font-size:.82rem!important;font-weight:900!important;line-height:1.2!important;
+}
+#game .gamebar .game-opponent-strip .opponent-state{
+ display:block!important;max-width:100%!important;white-space:normal!important;
+ overflow-wrap:anywhere!important;font-size:.68rem!important;line-height:1.2!important;
+}
+#game .gamebar>#mode{
+ grid-area:mode!important;display:block!important;justify-self:stretch!important;align-self:center!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ margin:2px 0 0!important;padding:3px 4px!important;text-align:center!important;
+ font-size:.76rem!important;line-height:1.35!important;letter-spacing:.02em!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;
+}
+
+/* The three options under Играть share the same hover, keyboard-focus and press feedback. */
+#playModePanel .menu-btn{
+ position:relative!important;isolation:isolate!important;
+ transition:transform .14s ease,filter .14s ease,box-shadow .14s ease!important;
+ -webkit-tap-highlight-color:transparent!important;
+ box-shadow:0 4px 0 #21132d,0 7px 15px #09061188!important;
+}
+#playModePanel .menu-btn:hover{
+ filter:brightness(1.13)!important;transform:translateY(-1px)!important;
+ box-shadow:0 5px 0 #21132d,0 10px 19px #090611aa,0 0 0 1px #f5d98b55!important;
+}
+#playModePanel .menu-btn:focus-visible{
+ outline:2px solid #f8dc86!important;outline-offset:3px!important;
+ filter:brightness(1.1)!important;
+}
+#playModePanel .menu-btn:active{
+ filter:brightness(.96)!important;transform:translateY(3px) scale(.995)!important;
+ box-shadow:0 1px 0 #21132d,0 2px 5px #09061188!important;
+}
+@media(max-width:760px){
+ #game .gamebar{
+  grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-rows:auto auto auto!important;
+  grid-template-areas:"back actions" "opponent opponent" "mode mode"!important;
+  gap:6px 8px!important;
+ }
+ #game .gamebar>#back{font-size:.72rem!important;padding:7px 9px!important;min-height:35px!important;}
+ #game .gamebar>.gamebar-actions{flex-wrap:wrap!important;gap:5px!important;}
+ #game .gamebar .gamebar-actions .small{font-size:.66rem!important;padding:5px 7px!important;min-height:34px!important;height:auto!important;}
+ #game .gamebar .gamebar-actions .game-gear{width:33px!important;min-width:33px!important;flex-basis:33px!important;}
+ #game .gamebar>#gameOpponentStrip{
+  justify-self:center!important;width:fit-content!important;max-width:100%!important;
+  min-height:46px!important;padding:6px 11px!important;
+ }
+ #game .gamebar .game-opponent-strip .opponent-copy{max-width:min(68vw,360px)!important;}
+ #game .gamebar .game-opponent-strip .opponent-name{font-size:.75rem!important;}
+ #game .gamebar .game-opponent-strip .opponent-state{font-size:.64rem!important;}
+ #game .gamebar>#mode{font-size:.68rem!important;line-height:1.3!important;margin-top:1px!important;}
+}
+@media(max-width:380px){
+ #game .gamebar{gap:5px 6px!important;}
+ #game .gamebar .gamebar-actions{gap:4px!important;}
+ #game .gamebar .gamebar-actions .small{font-size:.61rem!important;padding:5px!important;}
+ #game .gamebar .gamebar-actions .game-gear{width:30px!important;min-width:30px!important;flex-basis:30px!important;}
+ #game .gamebar .game-opponent-strip .opponent-avatar,
+ #game .gamebar .bot-stand-avatar{width:34px!important;height:34px!important;flex-basis:34px!important;}
+ #game .gamebar .game-opponent-strip .opponent-copy{max-width:calc(100vw - 105px)!important;}
+}
+@media(prefers-reduced-motion:reduce){#playModePanel .menu-btn{transition:none!important;}}
+</style>
+
+<style id="v45-click-to-join-lobby-fix">
+/* V45: waiting users are real join targets, not decorative list rows. */
+#onlinePlayers .online-player-join{
+ width:100%;min-width:0;box-sizing:border-box;appearance:none;-webkit-appearance:none;
+ color:#f5e8c9;font:inherit;text-align:left;cursor:pointer;
+ transition:transform .16s ease,border-color .16s ease,filter .16s ease,box-shadow .16s ease;
+}
+#onlinePlayers .online-player-join:hover{
+ transform:translateY(-1px);border-color:#e2c27a;filter:brightness(1.12);
+ box-shadow:0 0 0 2px #e2c27a22,0 5px 12px #05030c44;
+}
+#onlinePlayers .online-player-join:active{transform:translateY(1px) scale(.995);filter:brightness(.96);}
+#onlinePlayers .online-player-join:focus-visible{outline:2px solid #ffe18a;outline-offset:2px;}
+#onlinePlayers .online-player-copy{display:flex;flex:1 1 auto;flex-direction:column;min-width:0;gap:2px;}
+#onlinePlayers .online-player-join .nick{overflow-wrap:anywhere;}
+#onlinePlayers .online-player-join .player-settings{display:block;min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:.76rem;line-height:1.3;color:#dbc9a9;}
+#onlinePlayers .online-player-hint{display:block;margin-top:2px;color:#f1d28b;font-size:.68rem;line-height:1.25;font-weight:800;}
+#onlinePlayers .online-player-join .waiting{flex:0 0 auto;white-space:nowrap;color:#ffe1a0;font-size:.72rem;font-weight:900;}
+@media(max-width:430px){
+ #onlinePlayers .online-player-join{gap:8px;padding:9px 8px;}
+ #onlinePlayers .online-player-join .waiting{font-size:.65rem;}
+ #onlinePlayers .online-player-join .player-settings{font-size:.70rem;}
+ #onlinePlayers .online-player-hint{font-size:.64rem;}
+}
+</style>
 
 </body>
 </html>
