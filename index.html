@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#171126">
-<title>Stand Chess — JoJo Edition V42</title>
+<title>Stand Chess — JoJo Edition V43</title>
 <style>
 :root{--green:#2e7d32;--light:#dcedc8;--dark:#689f38;--gold:#ffd600;--purple:#512da8}
 *{box-sizing:border-box} body{margin:0;padding:14px 11px 28px;min-height:100vh;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at top,#f1f8e9,#c5e1a5);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1b5e20;transition:background .5s,filter .5s}
@@ -640,11 +640,14 @@ Use music and sound files you have permission to use, especially before publishi
 -->
 
 <section id="menu" class="screen card">
-  <div style="text-align:center"><div class="logo">STAND CHESS • JOJO EDITION V42</div><h1>STAND CHESS</h1><p class="sub">BATTLE OF THE STANDS</p></div>
+  <div style="text-align:center"><div class="logo">STAND CHESS • JOJO EDITION V43</div><h1>STAND CHESS</h1><p class="sub">BATTLE OF THE STANDS</p></div>
   <button id="accountOpen" class="menu-btn account-menu-btn">Аккаунт</button>
-  <button id="pvp" class="menu-btn">Играть вдвоём</button>
-  <button id="bot" class="menu-btn">Играть против бота</button>
-  <button id="onlineOpen" class="menu-btn online-menu-btn">Играть онлайн</button>
+  <button id="playMenuBtn" class="menu-btn play-menu-btn" type="button" aria-expanded="false" aria-controls="playModePanel">Играть</button>
+  <div id="playModePanel" class="play-mode-panel" hidden>
+    <button id="pvp" class="menu-btn" type="button">Играть вдвоём</button>
+    <button id="bot" class="menu-btn" type="button">Играть против бота</button>
+    <button id="onlineOpen" class="menu-btn online-menu-btn" type="button">Играть онлайн</button>
+  </div>
   <button id="settingsBtn" class="menu-btn">Настройки</button>
   <div id="setup">
     <div style="font-weight:950;text-align:center;color:#2e7d32;margin-bottom:6px">НАСТРОЙКИ ПАРТИИ</div>
@@ -660,7 +663,7 @@ Use music and sound files you have permission to use, especially before publishi
   </div>
   <div id="onlinePanel" class="online-panel" style="display:none">
     <div class="online-heading">ONLINE • STAND BATTLE</div>
-    <p class="online-intro">Выбери имя и аватар. Можно найти случайного соперника или сыграть с другом по коду комнаты.</p>
+    <p class="online-intro">Выбери имя и аватар. Можно найти случайного игрока или сыграть с другом по коду комнаты.</p>
     <div class="online-profile-row">
       <div class="field online-avatar-field"><label>Выбери персонажа</label><input id="onlineAvatar" type="hidden" value="jojo-01"><div id="onlineAvatarGrid" class="online-avatar-grid" role="group" aria-label="Персонажи для аватара"></div></div>
       <div class="field online-nick-field"><label for="onlineNick">Твой ник</label><input id="onlineNick" type="text" maxlength="18" autocomplete="nickname" placeholder="Например, Jotaro"></div>
@@ -669,7 +672,7 @@ Use music and sound files you have permission to use, especially before publishi
     <div id="onlineMatchOptions" class="match-options"></div>
     <div id="onlineMatchSummary" class="online-match-summary" aria-live="polite"></div>
     <div id="onlineStatus" class="online-status" role="status" aria-live="polite" style="display:none"></div>
-    <button id="onlineFind" class="menu-btn" type="button">Найти случайного соперника</button>
+    <button id="onlineFind" class="menu-btn" type="button">Найти случайного игрока</button>
     <div class="online-section-label">ИГРОКИ В ОЖИДАНИИ</div><div id="onlinePlayers" class="online-players">Пока список пуст.</div>
     <div class="online-divider"><span>ИЛИ</span></div>
     <button id="onlineCreate" class="menu-btn" type="button">Создать комнату по коду</button>
@@ -1360,12 +1363,12 @@ function focusGameView(){const game=$('game');if(!game||game.style.display==='no
 function focusBoardView(){const boardWrap=document.querySelector('.boardwrap');if(!boardWrap)return;const r=boardWrap.getBoundingClientRect();const wanted=window.scrollY+r.top-72;if(Math.abs(wanted-window.scrollY)>10)window.scrollTo(0,Math.max(0,wanted));}
 function start(){gameEpoch++;human=mode==='online'?onlineColor:$('humanSide').value;bot=other(human);botLevel=$('botLevelSelect').value;let turtleW,turtleB;if(mode==='bot'){let picked=human==='w' ? $('turtleWhite').value : $('turtleBlack').value;if(!picked){const er=$('setupInlineError');if(er){er.textContent='Сначала выбери пешку для Sheer Heart Attack.';er.classList.add('show');}gameEpoch--;return;}let aiPick=chooseBotTurtleFile(picked);turtleW=human==='w'?picked:aiPick;turtleB=human==='b'?picked:aiPick;}else{turtleW=$('turtleWhite').value||(mode==='online'?'a':'');turtleB=$('turtleBlack').value||(mode==='online'?'a':'');if(!turtleW||!turtleB){const er=$('setupInlineError');if(er){er.textContent='Выбери пешку Sheer Heart Attack отдельно для белых и чёрных.';er.classList.add('show');}gameEpoch--;return;}}
  state=initial(turtleW,turtleB);if(typeof X2!=='undefined'){X2.sc=null;X2.lock=null;X2.mode=null;X2.src=null;X2.sf=[];X2.sfLeft={w:2,b:2};X2.cd={w:0,b:0};X2.cdUsed={w:false,b:false};X2.scUsed={w:false,b:false};} $('board').classList.toggle('black-bottom',(mode==='bot'||mode==='online')&&human==='b');worldMode=false;worldTarget=null;worldTargets=[];history=[];selected=null;hints=[];lastMove=null;botThinking=false;animating=false;awakenedSquare=null;radiusSquares=[];terminal='';pendingPromotion=null;swapMode=false;swapFirst=null;sandMode=false;sandTargetsCache=[];sandSourceSquare=null;endPlayed=false;endVisualStarted=false;document.querySelectorAll('.final-sun-scene,.heat-haze,.molten-drips').forEach(x=>x.remove());document.querySelector('.boardwrap')?.classList.remove('sun-finale');clearTimeout(botTimer);clearTimeout(reportTimer);$('promotionModal').classList.remove('show');$('endModal').classList.remove('show');$('menu').style.display='none';$('game').style.display='flex';$('standfx').className='standfx';$('mode').textContent=mode==='pvp'?(cfg.standMode==='all'?'2 ИГРОКА · ВСЕ СОВМЕСТИМЫЕ':'2 ИГРОКА · РУЧНОЙ ВЫБОР'):mode==='online'?(cfg.standMode==='all'?'ОНЛАЙН · ВСЕ СОВМЕСТИМЫЕ':'ОНЛАЙН · РУЧНОЙ ВЫБОР'):(cfg.standMode==='all'?'ПРОТИВ БОТА · ВСЕ СОВМЕСТИМЫЕ':'ПРОТИВ БОТА · РУЧНОЙ ВЫБОР');$('onlineInviteInGame').style.display=mode==='online'?'inline-flex':'none';$('combatlog').textContent='Боевой журнал: способности готовы.';document.body.classList.remove('time-stop');$('timefx').classList.remove('show');if(musicEnabled)startMusic();render();focusGameView();if(mode==='bot'&&state.turn===bot)scheduleBot();}
-function openSetup(m){mode=m;setActiveModeButton(m==='pvp'?'pvp':'bot');$('onlinePanel').style.display='none';$('setup').style.display='block';$('sidefield').style.display=m==='bot'?'block':'none';$('botlevelfield').style.display=m==='bot'?'block':'none';$('fatal').style.display='none';const er=$('setupInlineError');if(er){er.textContent='';er.classList.remove('show');}syncBotLevelChoices();syncTurtleSetup();}
+function openSetup(m){const playOptions=$('playModePanel');if(playOptions)playOptions.hidden=true;$('playMenuBtn')?.setAttribute('aria-expanded','false');mode=m;setActiveModeButton(m==='pvp'?'pvp':'bot');$('onlinePanel').style.display='none';$('setup').style.display='block';$('sidefield').style.display=m==='bot'?'block':'none';$('botlevelfield').style.display=m==='bot'?'block':'none';$('fatal').style.display='none';const er=$('setupInlineError');if(er){er.textContent='';er.classList.remove('show');}syncBotLevelChoices();syncTurtleSetup();}
 $('menu').addEventListener('pointerdown',()=>{if(musicEnabled&&$('game').style.display==='none')startMenuMusic();});
 function setActiveModeButton(which){['pvp','bot','onlineOpen'].forEach(id=>$(id)?.classList.toggle('mode-active',id===which));}
 function syncBotLevelChoices(){const value=$('botLevelSelect').value;$('botLevelChoices')?.querySelectorAll('[data-bot-level]').forEach(b=>{const active=b.dataset.botLevel===value;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active?'true':'false');});}
 $('botLevelChoices')?.addEventListener('click',e=>{const btn=e.target.closest('[data-bot-level]');if(!btn)return;$('botLevelSelect').value=btn.dataset.botLevel;syncBotLevelChoices();});
-$('pvp').onclick=()=>{if(musicEnabled)startMenuMusic();openSetup('pvp')};$('bot').onclick=()=>{if(musicEnabled)startMenuMusic();openSetup('bot')};$('start').onclick=()=>start();$('worldbtn').onclick=()=>activateWorld();$('swapbtn').onclick=()=>activateSwap();$('swapcancel').onclick=()=>cancelSwap();$('sandbtn').onclick=()=>activateSand();$('sandcancel').onclick=()=>cancelSand();$('humanSide').onchange=syncTurtleSetup;$('promotionModal').querySelectorAll('[data-promo]').forEach(btn=>btn.addEventListener('click',()=>choosePromotion(btn.dataset.promo)));$('endAgain').onclick=start;$('endMenu').onclick=()=>{$('endModal').classList.remove('show');$('back').click()};$('back').onclick=()=>{gameEpoch++;clearTimeout(botTimer);clearTimeout(reportTimer);botThinking=false;worldMode=false;swapMode=false;sandMode=false;sandTargetsCache=[];pendingPromotion=null;$('promotionModal').classList.remove('show');$('endModal').classList.remove('show');document.body.classList.remove('time-stop');$('timefx').classList.remove('show');$('game').style.display='none';$('standfx').className='standfx';$('menu').style.display='block';$('setup').style.display='none';$('onlinePanel').style.display='none';$('fatal').style.display='none';$('fatal').textContent='';const er=$('setupInlineError');if(er){er.textContent='';er.classList.remove('show');}setActiveModeButton('');if(musicEnabled)startMenuMusic();else stopMusic();};$('restart').onclick=start;$('undo').onclick=()=>{if(!history.length||botThinking||animating||pendingPromotion)return;gameEpoch++;clearTimeout(botTimer);document.querySelectorAll('.final-sun-scene,.heat-haze,.molten-drips').forEach(x=>x.remove());document.querySelector('.boardwrap')?.classList.remove('sun-finale');endVisualStarted=false;let steps=(mode==='bot'&&history.length>=2)?2:1,h;while(steps--&&history.length){h=history.pop();state=h.state;lastMove=h.last;}if(h&&h.stands)restoreStandState(h.stands);worldMode=false;worldTarget=null;worldTargets=[];selected=null;hints=[];terminal='';botThinking=false;if(typeof X2!=='undefined'){X2.sc=null;X2.lock=null;X2.mode=null;X2.src=null;X2.deferTerminal=false;}if(typeof X!=='undefined'){X.pick=false;X.src=null;}swapMode=false;swapFirst=null;sandMode=false;sandTargetsCache=[];endPlayed=false;$('endModal').classList.remove('show');document.body.classList.remove('time-stop');$('timefx').classList.remove('show');render()};
+$('pvp').onclick=()=>{if(musicEnabled)startMenuMusic();openSetup('pvp')};$('bot').onclick=()=>{if(musicEnabled)startMenuMusic();openSetup('bot')};$('start').onclick=()=>start();$('worldbtn').onclick=()=>activateWorld();$('swapbtn').onclick=()=>activateSwap();$('swapcancel').onclick=()=>cancelSwap();$('sandbtn').onclick=()=>activateSand();$('sandcancel').onclick=()=>cancelSand();$('humanSide').onchange=syncTurtleSetup;$('promotionModal').querySelectorAll('[data-promo]').forEach(btn=>btn.addEventListener('click',()=>choosePromotion(btn.dataset.promo)));$('endAgain').onclick=start;$('endMenu').onclick=()=>{$('endModal').classList.remove('show');$('back').click()};$('back').onclick=()=>{gameEpoch++;clearTimeout(botTimer);clearTimeout(reportTimer);botThinking=false;worldMode=false;swapMode=false;sandMode=false;sandTargetsCache=[];pendingPromotion=null;$('promotionModal').classList.remove('show');$('endModal').classList.remove('show');document.body.classList.remove('time-stop');$('timefx').classList.remove('show');$('game').style.display='none';$('standfx').className='standfx';$('menu').style.display='block';if($('playModePanel'))$('playModePanel').hidden=true;$('playMenuBtn')?.setAttribute('aria-expanded','false');$('setup').style.display='none';$('onlinePanel').style.display='none';$('fatal').style.display='none';$('fatal').textContent='';const er=$('setupInlineError');if(er){er.textContent='';er.classList.remove('show');}setActiveModeButton('');if(musicEnabled)startMenuMusic();else stopMusic();};$('restart').onclick=start;$('undo').onclick=()=>{if(!history.length||botThinking||animating||pendingPromotion)return;gameEpoch++;clearTimeout(botTimer);document.querySelectorAll('.final-sun-scene,.heat-haze,.molten-drips').forEach(x=>x.remove());document.querySelector('.boardwrap')?.classList.remove('sun-finale');endVisualStarted=false;let steps=(mode==='bot'&&history.length>=2)?2:1,h;while(steps--&&history.length){h=history.pop();state=h.state;lastMove=h.last;}if(h&&h.stands)restoreStandState(h.stands);worldMode=false;worldTarget=null;worldTargets=[];selected=null;hints=[];terminal='';botThinking=false;if(typeof X2!=='undefined'){X2.sc=null;X2.lock=null;X2.mode=null;X2.src=null;X2.deferTerminal=false;}if(typeof X!=='undefined'){X.pick=false;X.src=null;}swapMode=false;swapFirst=null;sandMode=false;sandTargetsCache=[];endPlayed=false;$('endModal').classList.remove('show');document.body.classList.remove('time-stop');$('timefx').classList.remove('show');render()};
 /* ===== V23: настройки, часы, поворот доски ===== */
 const SK='stand-chess-v11',DS={clock:'0',music:100,fx:100,flip:true,musicEnabled:true,standMode:'all',lang:'ru',fullRussian:true,reviewLastMoves:false};let cfg;
 try{cfg={...DS,...JSON.parse(localStorage.getItem(SK)||'{}')}}catch(e){cfg={...DS}}
@@ -1694,7 +1697,7 @@ render=function(){_renderV27StandMenu.apply(this,arguments);refreshStandGameMenu
 
 /* ===== V28: full-interface RU / EN language switch ===== */
 const RU_EN={
- 'Играть онлайн':'Play Online','Выбери имя и аватар. Можно найти случайного соперника или сыграть с другом по коду комнаты.':'Choose a name and avatar. Find a random opponent or play a friend with a room code.','Аватар':'Avatar','Твой ник':'Your nickname','Найти случайного соперника':'Find a random opponent','ИГРОКИ В ОЖИДАНИИ':'PLAYERS WAITING','Пока список пуст.':'No players waiting yet.','Создать комнату по коду':'Create a private room','Код комнаты друга':'Friend room code','Войти в комнату':'Join room','Код для друга:':'Room code for your friend:','Скопировать ссылку':'Copy invite link','Отменить поиск':'Cancel search','Архив':'Archive','Закрыть архив':'Close archive','Предыдущий стенд':'Previous Stand','Следующий стенд':'Next Stand',
+ 'Играть онлайн':'Play Online','Выбери имя и аватар. Можно найти случайного игрока или сыграть с другом по коду комнаты.':'Choose a name and avatar. Find a random opponent or play a friend with a room code.','Аватар':'Avatar','Твой ник':'Your nickname','Найти случайного игрока':'Find a random player','ИГРОКИ В ОЖИДАНИИ':'PLAYERS WAITING','Пока список пуст.':'No players waiting yet.','Создать комнату по коду':'Create a private room','Код комнаты друга':'Friend room code','Войти в комнату':'Join room','Код для друга:':'Room code for your friend:','Скопировать ссылку':'Copy invite link','Отменить поиск':'Cancel search','Архив':'Archive','Закрыть архив':'Close archive','Предыдущий стенд':'Previous Stand','Следующий стенд':'Next Stand',
  'Играть вдвоём':'Two Players','Играть против бота':'Play vs Bot','Настройки':'Settings','Архив Фонда Спидвагона':'Speedwagon Foundation Archive','Архив':'Archive',
  'НАСТРОЙКИ ПАРТИИ':'MATCH SETTINGS','За какую сторону играешь?':'Choose your side','Белые':'White','Чёрные':'Black','Сложность бота':'Bot difficulty',
  'Лёгкий':'Easy','Средний':'Medium','Тяжёлый':'Hard',
@@ -1789,7 +1792,7 @@ function scanForTranslation(root,capture=true){
 }
 function applyLanguage(language){
  activeLanguage=language==='en'?'en':'ru';cfg.lang=activeLanguage;document.documentElement.lang=activeLanguage;
- document.title='Stand Chess — JoJo Edition V42';
+ document.title='Stand Chess — JoJo Edition V43';
  scanForTranslation(document.body,false);
  const langSelect=$('cfgLanguage');if(langSelect)langSelect.value=activeLanguage;
 }
@@ -1997,19 +2000,27 @@ let onlineOpponentConnectedV37=false,onlineClockStartedV37=false,manualGameResul
 function setGameOpponentV37(profile,waiting=false){
  const el=$('gameOpponentStrip');if(!el)return;
  if(mode==='bot'){
-  el.style.display='flex';el.classList.remove('waiting');el.innerHTML='<span class="opponent-avatar bot-stand-avatar"><img src="assets/avatars/stand-ai-robot.svg" alt="Робот-стенд"></span><span class="opponent-copy"><span class="opponent-name">БОТ • STAND AI</span><span class="opponent-state">Боевой автомат</span></span>';return;
+  el.style.display='flex';el.classList.remove('waiting');
+  const avatar=document.createElement('span');avatar.className='opponent-avatar bot-stand-avatar';
+  const img=document.createElement('img');img.src='assets/avatars/stand-ai-robot.svg';img.alt='Stand AI';avatar.appendChild(img);
+  const copy=document.createElement('span');copy.className='opponent-copy';
+  const nameEl=document.createElement('span');nameEl.className='opponent-name';nameEl.textContent='STAND AI';copy.appendChild(nameEl);
+  el.replaceChildren(avatar,copy);return;
  }
- if(mode!=='online'){el.style.display='none';el.replaceChildren();return;}
- el.style.display='flex';el.classList.toggle('waiting',waiting||!profile);
- if(!profile){el.innerHTML='<span class="opponent-copy"><span class="opponent-name">Ожидаем соперника…</span><span class="opponent-state">Комната открыта · код '+String(onlineRoomCode||'')+'</span></span>';return;}
- const img=document.createElement('img');img.src=avatarUrl(profile.avatar);img.alt=profile.nickname||'Соперник';
- const avatar=document.createElement('span');avatar.className='opponent-avatar';avatar.appendChild(img);
- const copy=document.createElement('span');copy.className='opponent-copy';const nameEl=document.createElement('span');nameEl.className='opponent-name';nameEl.textContent=profile.nickname||'Соперник';const stateEl=document.createElement('span');stateEl.className='opponent-state';stateEl.textContent=profile.matchOptions?'Соперник подключён · '+matchSummaryV37(profile.matchOptions):'Соперник подключён';copy.append(nameEl,stateEl);el.replaceChildren(avatar,copy);el.classList.remove('waiting');
+ if(mode!=='online'){el.style.display='none';el.replaceChildren();el.classList.remove('waiting');return;}
+ el.style.display='flex';el.classList.toggle('waiting',!!waiting||!profile);
+ const copy=document.createElement('span');copy.className='opponent-copy';
+ const nameEl=document.createElement('span');nameEl.className='opponent-name';
+ if(!profile){nameEl.textContent='Ожидание · '+String(onlineRoomCode||'').toUpperCase();copy.appendChild(nameEl);el.replaceChildren(copy);return;}
+ const nickname=String(profile.nickname||'').trim();if(!nickname){el.style.display='none';el.replaceChildren();el.classList.remove('waiting');return;}
+ const avatar=document.createElement('span');avatar.className='opponent-avatar';
+ const img=document.createElement('img');img.src=avatarUrl(profile.avatar);img.alt='Аватар';avatar.appendChild(img);
+ nameEl.textContent=nickname;copy.appendChild(nameEl);el.replaceChildren(avatar,copy);el.classList.remove('waiting');
 }
 function roomOpponentProfileV37(){
  const peer=onlineRoom?Object.values(onlineRoom.presenceState()).flat().find(x=>x.userId!==onlineUserId):null;
  if(onlineProfiles){const otherId=Object.keys(onlineProfiles).find(id=>id!==onlineUserId);if(otherId&&onlineProfiles[otherId])return {...onlineProfiles[otherId],id:otherId,matchOptions:onlineProfiles[otherId].matchOptions||peer?.matchOptions||null};}
- if(peer)return {nickname:peer.nickname||'Соперник',avatar:avatarId(peer.avatar),id:peer.userId,matchOptions:peer.matchOptions||null};
+ if(peer)return {nickname:String(peer.nickname||'').trim(),avatar:avatarId(peer.avatar),id:peer.userId,matchOptions:peer.matchOptions||null};
  return null;
 }
 function startOnlineClocksV37(){if(!state||mode!=='online'||onlineClockStartedV37)return;onlineOpponentConnectedV37=true;onlineClockStartedV37=true;initClock();clk.ply=state.ply;showClock();setGameOpponentV37(roomOpponentProfileV37(),false);if(onlineRoom){onlineRoom.send({type:'broadcast',event:'game_start',payload:{clock:cfg.clock,clockState:{on:clk.on,w:clk.w,b:clk.b,inc:clk.inc}}});sendOnlineSnapshot(true);}onlineStatus('Соперник подключён. Партия началась!','good');}
@@ -2219,19 +2230,20 @@ function accountSetTabV41(tab){document.querySelectorAll('[data-account-tab]').f
 function accountShowPanelV41(){
  if(onlineSearching)stopOnlineSearch();
  $('setup').style.display='none';$('onlinePanel').style.display='none';$('accountPanel').style.display='block';$('fatal').style.display='none';
- ['pvp','bot','onlineOpen','accountOpen','settingsBtn','docMenuBtn'].forEach(id=>{const el=$(id);if(el)el.style.display=id==='accountOpen'?'none':'none';});
+ ['pvp','bot','onlineOpen','accountOpen','playMenuBtn','playModePanel','settingsBtn','docMenuBtn'].forEach(id=>{const el=$(id);if(el)el.style.display='none';});
  if(!supabaseClient&&!initOnlineClient(false)){accountStatusV41('Аккаунты используют тот же Supabase, что и онлайн-игра. Проверь supabase-config.js.','bad');return;}
  accountRefreshSessionV41();
 }
 function accountClosePanelV41(){
- $('accountPanel').style.display='none';['pvp','bot','onlineOpen','accountOpen','settingsBtn','docMenuBtn'].forEach(id=>{const el=$(id);if(el)el.style.display='';});if(accountReturnToOnlineV41){$('onlinePanel').style.display='block';accountReturnToOnlineV41=false;}
+ $('accountPanel').style.display='none';['pvp','bot','onlineOpen','accountOpen','playMenuBtn','settingsBtn','docMenuBtn'].forEach(id=>{const el=$(id);if(el)el.style.display='';});const playOptions=$('playModePanel');if(playOptions){playOptions.hidden=true;playOptions.style.display='';$('playMenuBtn')?.setAttribute('aria-expanded','false');}if(accountReturnToOnlineV41){$('onlinePanel').style.display='block';accountReturnToOnlineV41=false;}
 }
 function accountRenderIdentityV41(){
  const signed=!!accountUserV41;
  $('accountSignedOut').style.display=signed?'none':'block';$('accountSignedIn').style.display=signed?'block':'none';
  const guestRow=document.querySelector('.online-profile-row'),accountRow=$('onlineAccountIdentity');
- if(guestRow)guestRow.style.display=signed?'none':'';
- if(accountRow){accountRow.style.display=signed?'flex':'none';if(signed&&accountProfileV41){$('onlineAccountAvatar').src=accountProfileV41.avatar_url||avatarUrl(accountProfileV41.avatar_id);$('onlineAccountNick').textContent=accountProfileV41.nickname||'StandPlayer';}}
+ if(guestRow){guestRow.hidden=signed;guestRow.style.display='';}
+ if(accountRow){accountRow.style.display=signed?'flex':'none';if(signed){$('onlineAccountAvatar').src=accountProfileV41?.avatar_url||avatarUrl(accountProfileV41?.avatar_id||'jojo-01');$('onlineAccountNick').textContent=accountProfileV41?.nickname||'Аккаунт';}}
+ const onlineIntro=document.querySelector('.online-intro');if(onlineIntro)onlineIntro.textContent=signed?'Данные имени и аватара берутся из твоего аккаунта. Можно найти случайного игрока или сыграть с другом по коду комнаты.':'Выбери имя и аватар. Можно найти случайного игрока или сыграть с другом по коду комнаты.';
  if(signed&&accountProfileV41){
   $('accountProfileAvatar').src=accountProfileV41.avatar_url||avatarUrl(accountProfileV41.avatar_id);
   $('accountProfileNick').textContent=accountProfileV41.nickname||'StandPlayer';$('accountProfileEmail').textContent=accountUserV41.email||'';
@@ -2449,6 +2461,7 @@ function accountInitAuthV41(){
 // Use account identity instead of the guest nickname/avatar whenever a session exists.
 const openOnlinePanelV41=openOnlinePanel;
 openOnlinePanel=async function(){
+ const playOptions=$('playModePanel');if(playOptions)playOptions.hidden=true;$('playMenuBtn')?.setAttribute('aria-expanded','false');
  if(initOnlineClient(false)){try{const {data}=await supabaseClient.auth.getSession();if(data.session?.user&&!accountUserV41)await accountActivateSessionV41(data.session.user);}catch(e){console.warn('Account session restore before online:',e);}}
  const out=await openOnlinePanelV41.apply(this,arguments);accountRenderIdentityV41();return out;
 };
@@ -3053,6 +3066,68 @@ body.pvp #abilityPrompt.show{
 .account-form input[type=file],.account-edit-box input[type=file]{width:100%;min-width:0;max-width:100%;padding:9px;border:1px dashed #8a70a0;border-radius:10px;background:#21162f;color:#eadcf1;font-size:.78rem}
 .account-random-avatar{display:block;width:100%;margin:8px 0 4px;padding:10px;background:#3c2b51;color:#f4dfaa;border:1px solid #8d73a0;border-radius:10px}
 </style>
+
+
+
+<style id="v43-layout-and-menu-fix">
+/* One Play entry; the three actual game modes are shown only after opening it. */
+.play-menu-btn{background:linear-gradient(115deg,#7750a0,#4c326d 60%,#9b6b35)!important;border-color:#e6c46e!important}
+.play-mode-panel{display:grid;grid-template-columns:1fr;gap:2px;margin:2px 0 7px;padding:9px;border:1px solid #806b7d;border-radius:15px;background:linear-gradient(145deg,#34263f,#251c32);box-shadow:inset 0 1px 0 #ffffff12}
+.play-mode-panel[hidden]{display:none!important}
+.play-mode-panel .menu-btn{margin:4px 0;min-height:44px}
+#onlinePanel .online-profile-row[hidden]{display:none!important}
+
+/* V43: stable, deliberately stacked game header on desktop and mobile. */
+#game .gamebar{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2fr)!important;
+ grid-template-rows:auto auto auto!important;
+ grid-template-areas:"back actions" "mode mode" "opponent opponent"!important;
+ align-items:center!important;justify-items:stretch!important;gap:7px 9px!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;margin:0 0 5px!important;
+}
+#game .gamebar>#back{grid-area:back!important;justify-self:start!important;align-self:center!important;min-width:0!important;width:auto!important;max-width:100%!important;white-space:nowrap!important;padding:7px 10px!important}
+#game .gamebar>.gamebar-actions{grid-area:actions!important;display:flex!important;justify-self:end!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:wrap!important;gap:5px!important;width:100%!important;min-width:0!important;max-width:100%!important}
+#game .gamebar .gamebar-actions .small{flex:0 1 auto!important;min-width:34px!important;max-width:100%!important;min-height:35px!important;height:auto!important;padding:6px 8px!important;font-size:.70rem!important;line-height:1.15!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#game .gamebar .gamebar-actions .game-gear{width:36px!important;min-width:36px!important;flex:0 0 36px!important;padding:4px!important}
+#game .gamebar>#mode{grid-area:mode!important;display:block!important;justify-self:stretch!important;align-self:center!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:5px 2px!important;text-align:left!important;font-size:.72rem!important;line-height:1.35!important;letter-spacing:.015em!important;overflow-wrap:anywhere!important;word-break:normal!important;white-space:normal!important}
+#game .gamebar>#gameOpponentStrip{grid-area:opponent!important;display:flex;justify-self:start!important;align-self:center!important;align-items:center!important;gap:8px!important;width:max-content!important;min-width:0!important;max-width:100%!important;overflow:hidden!important;padding:5px 9px!important;border:1px solid #88717d!important;border-radius:11px!important;background:linear-gradient(120deg,#4a3949,#342b40)!important;color:#f0e2ce!important}
+#game .gamebar .game-opponent-strip .opponent-avatar{width:35px!important;height:35px!important;flex:0 0 35px!important;border-radius:50%!important;overflow:hidden!important}
+#game .gamebar .game-opponent-strip .opponent-avatar img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+#game .gamebar .game-opponent-strip .opponent-copy{display:block!important;min-width:0!important;max-width:min(72vw,300px)!important;overflow:hidden!important;text-align:left!important}
+#game .gamebar .game-opponent-strip .opponent-name{display:block!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:.78rem!important;font-weight:900!important;line-height:1.2!important;overflow-wrap:normal!important}
+#game .gamebar .game-opponent-strip .opponent-state{display:none!important}
+#game .gamebar .game-opponent-strip.waiting{opacity:.86!important}
+@media(max-width:600px){
+ #game .gamebar{grid-template-columns:minmax(66px,1fr) minmax(0,2fr)!important;gap:6px 7px!important}
+ #game .gamebar>#back{font-size:.67rem!important;padding:6px 7px!important;min-height:34px!important}
+ #game .gamebar>.gamebar-actions{gap:4px!important}
+ #game .gamebar .gamebar-actions .small{font-size:.62rem!important;padding:5px 6px!important;min-height:33px!important;line-height:1.1!important}
+ #game .gamebar .gamebar-actions .game-gear{width:32px!important;min-width:32px!important;flex-basis:32px!important}
+ #game .gamebar>#mode{font-size:.65rem!important;line-height:1.3!important;padding:3px 1px!important}
+ #game .gamebar .game-opponent-strip .opponent-avatar{width:31px!important;height:31px!important;flex-basis:31px!important}
+ #game .gamebar .game-opponent-strip .opponent-name{font-size:.70rem!important}
+}
+@media(max-width:360px){
+ #game .gamebar{grid-template-columns:minmax(62px,1fr) minmax(0,2fr)!important;gap:5px!important}
+ #game .gamebar .gamebar-actions .small{font-size:.58rem!important;padding:4px 5px!important;min-height:31px!important}
+ #game .gamebar .gamebar-actions .game-gear{width:30px!important;min-width:30px!important;flex-basis:30px!important}
+}
+</style>
+
+<script id="v43-ui-behavior-fix">
+(function(){
+ 'use strict';
+ const playButton=document.getElementById('playMenuBtn');
+ const playPanel=document.getElementById('playModePanel');
+ if(playButton&&playPanel){
+  playButton.addEventListener('click',function(){
+   const opening=playPanel.hidden;
+   playPanel.hidden=!opening;
+   playButton.setAttribute('aria-expanded',opening?'true':'false');
+  });
+ }
+})();
+</script>
 
 </body>
 </html>
