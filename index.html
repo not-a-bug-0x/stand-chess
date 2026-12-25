@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#171126">
-<title>Stand Chess — JoJo Edition V46</title>
+<title>Stand Chess — JoJo Edition V47</title>
 <style>
 :root{--green:#2e7d32;--light:#dcedc8;--dark:#689f38;--gold:#ffd600;--purple:#512da8}
 *{box-sizing:border-box} body{margin:0;padding:14px 11px 28px;min-height:100vh;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at top,#f1f8e9,#c5e1a5);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1b5e20;transition:background .5s,filter .5s}
@@ -642,7 +642,7 @@ Use music and sound files you have permission to use, especially before publishi
 -->
 
 <section id="menu" class="screen card">
-  <div style="text-align:center"><div class="logo">STAND CHESS • JOJO EDITION V46</div><h1>STAND CHESS</h1><p class="sub">BATTLE OF THE STANDS</p></div>
+  <div style="text-align:center"><div class="logo">STAND CHESS • JOJO EDITION V47</div><h1>STAND CHESS</h1><p class="sub">BATTLE OF THE STANDS</p></div>
   <button id="accountOpen" class="menu-btn account-menu-btn">Аккаунт</button>
   <button id="playMenuBtn" class="menu-btn play-menu-btn" type="button" aria-expanded="false" aria-controls="playModePanel">Играть</button>
   <div id="playModePanel" class="play-mode-panel" hidden>
@@ -655,8 +655,8 @@ Use music and sound files you have permission to use, especially before publishi
     <div style="font-weight:950;text-align:center;color:#2e7d32;margin-bottom:6px">НАСТРОЙКИ ПАРТИИ</div>
     <div id="sidefield" class="field setup-centered"><label for="humanSide">За какую сторону играешь?</label><select id="humanSide"><option value="w">Белые</option><option value="b">Чёрные</option></select></div>
     <div id="botlevelfield" class="field bot-level-field setup-centered" style="display:none"><div id="botLevelChoices" class="bot-level-choices" role="group" aria-label="Сложность бота"><button type="button" class="bot-level-choice" data-bot-level="easy">Лёгкий</button><button type="button" class="bot-level-choice active" data-bot-level="medium">Средний</button><button type="button" class="bot-level-choice" data-bot-level="hard">Тяжёлый</button></div><select id="botLevelSelect" aria-label="Сложность бота" tabindex="-1" hidden><option value="easy">Лёгкий</option><option value="medium" selected>Средний</option><option value="hard">Тяжёлый</option></select></div>
-    <div class="field setup-centered" id="turtleWhiteField"><label for="turtleWhite">SHEER HEART ATTACK — белая пешка</label><select id="turtleWhite"><option value="">Выбери пешку</option><option value="a">A — крайняя слева</option><option value="b">B</option><option value="c">C</option><option value="d">D</option><option value="e">E</option><option value="f">F</option><option value="g">G</option><option value="h">H — крайняя справа</option></select></div>
-    <div class="field setup-centered" id="turtleBlackField"><label for="turtleBlack">SHEER HEART ATTACK — чёрная пешка</label><select id="turtleBlack"><option value="">Выбери пешку</option><option value="a">A — крайняя слева</option><option value="b">B</option><option value="c">C</option><option value="d">D</option><option value="e">E</option><option value="f">F</option><option value="g">G</option><option value="h">H — крайняя справа</option></select></div>
+    <div class="field setup-centered" id="turtleWhiteField"><label for="turtleWhite">SHEER HEART ATTACK — белая пешка</label><select id="turtleWhite"><option value="">Случайный выбор при старте</option><option value="a">A — крайняя слева</option><option value="b">B</option><option value="c">C</option><option value="d">D</option><option value="e">E</option><option value="f">F</option><option value="g">G</option><option value="h">H — крайняя справа</option></select></div>
+    <div class="field setup-centered" id="turtleBlackField"><label for="turtleBlack">SHEER HEART ATTACK — чёрная пешка</label><select id="turtleBlack"><option value="">Случайный выбор при старте</option><option value="a">A — крайняя слева</option><option value="b">B</option><option value="c">C</option><option value="d">D</option><option value="e">E</option><option value="f">F</option><option value="g">G</option><option value="h">H — крайняя справа</option></select></div>
     <div id="setupInlineError" class="setup-inline-error" role="alert" aria-live="assertive"></div>
     <div id="setupMatchOptions" class="match-options"></div>
     <div id="setupMatchSummary" class="online-match-summary" aria-live="polite"></div>
@@ -1360,11 +1360,12 @@ function botMove(){
  botThinking=false;commitMove(chosen);
 }
 let botLevel='medium';
-function chooseBotTurtleFile(humanFile){let preference=['d','e','c','f','b','g','a','h'];return preference.find(x=>x!==humanFile)||'d';}
+function randomTurtleFile(except=''){const files='abcdefgh'.split('').filter(file=>file!==except);return files[Math.floor(Math.random()*files.length)]||'a';}
+function chooseBotTurtleFile(humanFile){return randomTurtleFile(humanFile);}
 function syncTurtleSetup(){let side=$('humanSide').value,wf=$('turtleWhiteField'),bf=$('turtleBlackField');if(mode==='bot'){wf.style.display=side==='w'?'block':'none';bf.style.display=side==='b'?'block':'none';$('turtleWhiteField').querySelector('label').textContent='Выбери свою белую пешку Sheer Heart Attack';$('turtleBlackField').querySelector('label').textContent='Выбери свою чёрную пешку Sheer Heart Attack';}else{wf.style.display='block';bf.style.display='block';$('turtleWhiteField').querySelector('label').textContent='SHEER HEART ATTACK — белая пешка';$('turtleBlackField').querySelector('label').textContent='SHEER HEART ATTACK — чёрная пешка';}}
 function focusGameView(){const game=$('game');if(!game||game.style.display==='none')return;const r=game.getBoundingClientRect();window.scrollTo(0,Math.max(0,window.scrollY+r.top-8));}
 function focusBoardView(){const boardWrap=document.querySelector('.boardwrap');if(!boardWrap)return;const r=boardWrap.getBoundingClientRect();const wanted=window.scrollY+r.top-72;if(Math.abs(wanted-window.scrollY)>10)window.scrollTo(0,Math.max(0,wanted));}
-function start(){gameEpoch++;human=mode==='online'?onlineColor:$('humanSide').value;bot=other(human);botLevel=$('botLevelSelect').value;let turtleW,turtleB;if(mode==='bot'){let picked=human==='w' ? $('turtleWhite').value : $('turtleBlack').value;if(!picked){const er=$('setupInlineError');if(er){er.textContent='Сначала выбери пешку для Sheer Heart Attack.';er.classList.add('show');}gameEpoch--;return;}let aiPick=chooseBotTurtleFile(picked);turtleW=human==='w'?picked:aiPick;turtleB=human==='b'?picked:aiPick;}else{turtleW=$('turtleWhite').value||(mode==='online'?'a':'');turtleB=$('turtleBlack').value||(mode==='online'?'a':'');if(!turtleW||!turtleB){const er=$('setupInlineError');if(er){er.textContent='Выбери пешку Sheer Heart Attack отдельно для белых и чёрных.';er.classList.add('show');}gameEpoch--;return;}}
+function start(){gameEpoch++;human=mode==='online'?onlineColor:$('humanSide').value;bot=other(human);botLevel=$('botLevelSelect').value;let turtleW,turtleB;if(mode==='bot'){const sideSelect=human==='w'?$('turtleWhite'):$('turtleBlack');const picked=sideSelect.value||randomTurtleFile();const aiPick=chooseBotTurtleFile(picked);turtleW=human==='w'?picked:aiPick;turtleB=human==='b'?picked:aiPick;}else{turtleW=$('turtleWhite').value||randomTurtleFile();turtleB=$('turtleBlack').value||randomTurtleFile();}
  state=initial(turtleW,turtleB);if(typeof X2!=='undefined'){X2.sc=null;X2.lock=null;X2.mode=null;X2.src=null;X2.sf=[];X2.sfLeft={w:2,b:2};X2.cd={w:0,b:0};X2.cdUsed={w:false,b:false};X2.scUsed={w:false,b:false};} $('board').classList.toggle('black-bottom',(mode==='bot'||mode==='online')&&human==='b');worldMode=false;worldTarget=null;worldTargets=[];history=[];selected=null;hints=[];lastMove=null;botThinking=false;animating=false;awakenedSquare=null;radiusSquares=[];terminal='';pendingPromotion=null;swapMode=false;swapFirst=null;sandMode=false;sandTargetsCache=[];sandSourceSquare=null;endPlayed=false;endVisualStarted=false;document.querySelectorAll('.final-sun-scene,.heat-haze,.molten-drips').forEach(x=>x.remove());document.querySelector('.boardwrap')?.classList.remove('sun-finale');clearTimeout(botTimer);clearTimeout(reportTimer);$('promotionModal').classList.remove('show');$('endModal').classList.remove('show');$('menu').style.display='none';$('game').style.display='flex';$('standfx').className='standfx';$('mode').textContent=mode==='pvp'?(cfg.standMode==='all'?'2 ИГРОКА · ВСЕ СОВМЕСТИМЫЕ':'2 ИГРОКА · РУЧНОЙ ВЫБОР'):mode==='online'?(cfg.standMode==='all'?'ОНЛАЙН · ВСЕ СОВМЕСТИМЫЕ':'ОНЛАЙН · РУЧНОЙ ВЫБОР'):(cfg.standMode==='all'?'ПРОТИВ БОТА · ВСЕ СОВМЕСТИМЫЕ':'ПРОТИВ БОТА · РУЧНОЙ ВЫБОР');$('onlineInviteInGame').style.display=mode==='online'?'inline-flex':'none';$('combatlog').textContent='Боевой журнал: способности готовы.';document.body.classList.remove('time-stop');$('timefx').classList.remove('show');if(musicEnabled)startMusic();render();focusGameView();if(mode==='bot'&&state.turn===bot)scheduleBot();}
 function openSetup(m){const playOptions=$('playModePanel');if(playOptions)playOptions.hidden=true;$('playMenuBtn')?.setAttribute('aria-expanded','false');mode=m;setActiveModeButton(m==='pvp'?'pvp':'bot');$('onlinePanel').style.display='none';$('setup').style.display='block';$('sidefield').style.display=m==='bot'?'block':'none';$('botlevelfield').style.display=m==='bot'?'block':'none';$('fatal').style.display='none';const er=$('setupInlineError');if(er){er.textContent='';er.classList.remove('show');}syncBotLevelChoices();syncTurtleSetup();}
 $('menu').addEventListener('pointerdown',()=>{if(musicEnabled&&$('game').style.display==='none')startMenuMusic();});
@@ -1795,7 +1796,7 @@ function scanForTranslation(root,capture=true){
 }
 function applyLanguage(language){
  activeLanguage=language==='en'?'en':'ru';cfg.lang=activeLanguage;document.documentElement.lang=activeLanguage;
- document.title='Stand Chess — JoJo Edition V46';
+ document.title='Stand Chess — JoJo Edition V47';
  scanForTranslation(document.body,false);
  const langSelect=$('cfgLanguage');if(langSelect)langSelect.value=activeLanguage;
 }
@@ -3400,5 +3401,301 @@ body.play-menu-expanded{align-items:center!important;}
  modal?.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show');});
 })();
 </script>
+
+<style id="v47-button-interaction-feedback">
+/* V47: consistent hover, press, focus and selected states for every UI control. */
+button:not(.cell):not(:disabled){
+  transition:filter .14s ease,box-shadow .14s ease,border-color .14s ease,outline-color .14s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+@media(hover:hover) and (pointer:fine){
+  button:not(.cell):not(:disabled):hover{
+    filter:brightness(1.16) saturate(1.14)!important;
+    outline:2px solid #e8c879b8!important;outline-offset:2px;
+    box-shadow:0 0 0 3px #e8c87930,0 6px 15px #09061170!important;
+  }
+}
+button:not(.cell):not(:disabled):active{
+  filter:brightness(.86) saturate(.96)!important;
+  translate:0 2px;
+  box-shadow:inset 0 2px 7px #09061155!important;
+}
+button:not(.cell):focus-visible{
+  outline:2px solid #ffe49a!important;outline-offset:3px;
+  filter:brightness(1.1) saturate(1.08);
+}
+button:not(.cell).mode-active,
+button:not(.cell).active,
+button:not(.cell).selected,
+button:not(.cell)[aria-pressed="true"],
+button:not(.cell)[aria-expanded="true"]{
+  outline:2px solid #e8c879!important;outline-offset:1px;
+  box-shadow:0 0 0 3px #e8c87935,0 4px 13px #09061166!important;
+  filter:brightness(1.10) saturate(1.10);
+}
+select{transition:border-color .14s ease,box-shadow .14s ease,background-color .14s ease}
+select:hover{border-color:#c49a55!important;box-shadow:0 0 0 2px #e8c87933}
+select:focus-visible{outline:2px solid #e8c879!important;outline-offset:2px;box-shadow:0 0 0 4px #e8c87930}
+@media(prefers-reduced-motion:reduce){button:not(.cell):not(:disabled),select{transition:none!important}}
+</style>
+
+<style id="v48-universal-button-feedback">
+/* V48: make the feedback visible on every interface button, not only the main play-mode buttons. */
+button:not(.cell):not(:disabled){
+  transition:filter .14s ease,transform .14s ease,box-shadow .14s ease,border-color .14s ease,background .14s ease!important;
+  -webkit-tap-highlight-color:transparent;
+}
+@media(hover:hover) and (pointer:fine){
+  button:not(.cell):not(:disabled):hover{
+    filter:brightness(1.20) saturate(1.13)!important;
+    transform:translateY(-2px)!important;
+    border-color:#ffe49a!important;
+    box-shadow:0 0 0 2px #f4d37b44,0 7px 18px #07040dbb!important;
+  }
+}
+button:not(.cell):not(:disabled):active{
+  filter:brightness(.82) saturate(.98)!important;
+  transform:translateY(1px) scale(.992)!important;
+  box-shadow:inset 0 2px 8px #07040d88!important;
+}
+button:not(.cell):focus-visible{outline:2px solid #ffe49a!important;outline-offset:3px!important;}
+button:not(.cell).mode-active,button:not(.cell).active,button:not(.cell).selected,
+button:not(.cell)[aria-pressed="true"],button:not(.cell)[aria-expanded="true"]{
+  background:linear-gradient(110deg,#275f69,#483266 58%,#9b6b35)!important;
+  color:#fff4d8!important;border:2px solid #f0d184!important;
+  box-shadow:0 0 0 3px #e8c8793b,0 5px 15px #05030cbb!important;
+  filter:brightness(1.1) saturate(1.1)!important;
+}
+#onlineDecisionModalV48{position:fixed;inset:0;z-index:250;display:none;align-items:center;justify-content:center;padding:18px;background:#080510d9;backdrop-filter:blur(8px);}
+#onlineDecisionModalV48.show{display:flex;animation:modalIn .2s ease-out}
+#onlineDecisionModalV48 .decision-card-v48{width:min(94vw,430px);box-sizing:border-box;padding:23px 20px;border:2px solid #dfbd6b;border-radius:22px;background:linear-gradient(145deg,#392448,#171222);box-shadow:0 0 0 5px #241832,0 20px 60px #000d,inset 0 0 28px #e9c8781c;text-align:center;color:#f5e8c8;}
+#onlineDecisionModalV48 .decision-kicker-v48{font-size:.68rem;font-weight:900;letter-spacing:2px;color:#e9ca7e}
+#onlineDecisionModalV48 h2{margin:9px 0;color:#ffe6a0;font-size:clamp(1.35rem,5.5vw,1.85rem);line-height:1.15}
+#onlineDecisionModalV48 p{margin:8px 0 18px;color:#e1d1b8;font-size:.92rem;line-height:1.45;overflow-wrap:anywhere}
+#onlineDecisionModalV48 .decision-actions-v48{display:flex;gap:9px;flex-wrap:wrap}
+#onlineDecisionModalV48 .decision-actions-v48 button{flex:1 1 125px;min-width:0;min-height:46px}
+#onlineDecisionModalV48 .decision-cancel-v48{background:linear-gradient(135deg,#4a394c,#2e233b)!important;color:#f2e5cc!important;border:1px solid #9b8290!important;}
+#drawOfferPanel{display:none!important}
+#game .gamebar #gameOpponentStrip.waiting{width:auto!important;max-width:min(44vw,270px)!important;min-width:0!important;justify-self:center!important;padding:6px 10px!important;}
+#gameOpponentStrip .waiting-copy-v48{display:flex;flex-direction:column;min-width:0;gap:2px;text-align:left;}
+#gameOpponentStrip .waiting-copy-v48 b{font-size:.75rem;line-height:1.15;color:#ffe6a0;white-space:normal;}
+#gameOpponentStrip .waiting-copy-v48 span{font-size:.66rem;line-height:1.15;color:#d8c8ad;white-space:normal;}
+#gameOpponentStrip .opponent-elo-v48{display:block;margin-top:2px;color:#f2d487;font-size:.66rem;font-weight:900;letter-spacing:.03em;}
+#accountEloInfoV48{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 13px;padding:12px 14px;border:1px solid #c7a25b;border-radius:14px;background:linear-gradient(120deg,#3d2b4b,#2a2039);color:#f4e4bf;}
+#accountEloInfoV48 span{font-size:.78rem;color:#dbc99f;font-weight:800;}
+#accountEloInfoV48 b{font-size:1.25rem;color:#ffe39a;letter-spacing:.04em;}
+#accountEloInfoV48 small{display:block;font-size:.65rem;color:#c9b7a0;text-align:right;}
+@media(max-width:430px){
+ #onlineDecisionModalV48{padding:12px}
+ #onlineDecisionModalV48 .decision-card-v48{padding:19px 15px}
+ #onlineDecisionModalV48 .decision-actions-v48{gap:7px}
+ #onlineDecisionModalV48 .decision-actions-v48 button{flex-basis:100%;}
+ #game .gamebar #gameOpponentStrip.waiting{max-width:48vw!important;}
+}
+@media(prefers-reduced-motion:reduce){button:not(.cell):not(:disabled){transition:none!important}#onlineDecisionModalV48.show{animation:none}}
+</style>
+<div id="onlineDecisionModalV48" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="onlineDecisionTitleV48">
+  <div class="decision-card-v48">
+    <div class="decision-kicker-v48">STAND CHESS • ONLINE</div>
+    <h2 id="onlineDecisionTitleV48">ПРЕДЛОЖЕНИЕ</h2>
+    <p id="onlineDecisionTextV48"></p>
+    <div class="decision-actions-v48">
+      <button id="onlineDecisionAcceptV48" class="menu-btn" type="button">Принять</button>
+      <button id="onlineDecisionDeclineV48" class="small" type="button">Отклонить</button>
+      <button id="onlineDecisionCancelV48" class="small decision-cancel-v48" type="button" style="display:none">Отменить</button>
+    </div>
+  </div>
+</div>
+<script id="v48-online-and-elo-final-patch">
+(function(){
+ 'use strict';
+ const $v=id=>document.getElementById(id);
+ let accountEloCacheV48=1000,accountEloGamesV48=0,eloSubmittedGameV48='',pendingDecisionV48=null;
+ let decisionAcceptV48=null,decisionDeclineV48=null,decisionCancelV48=null;
+ const decisionModalV48=$v('onlineDecisionModalV48');
+ function showDecisionV48({title,text,accept='Принять',decline='Отклонить',cancel=null,onAccept=null,onDecline=null,onCancel=null}){
+  if(!decisionModalV48)return;
+  $v('onlineDecisionTitleV48').textContent=title||'ПРЕДЛОЖЕНИЕ';$v('onlineDecisionTextV48').textContent=text||'';
+  $v('onlineDecisionAcceptV48').textContent=accept;$v('onlineDecisionDeclineV48').textContent=decline;
+  $v('onlineDecisionAcceptV48').style.display=onAccept?'':'none';$v('onlineDecisionDeclineV48').style.display=onDecline?'':'none';
+  $v('onlineDecisionCancelV48').style.display=cancel?'':'none';$v('onlineDecisionCancelV48').textContent=cancel||'Отменить';
+  decisionAcceptV48=onAccept;decisionDeclineV48=onDecline;decisionCancelV48=onCancel;
+  decisionModalV48.classList.add('show');decisionModalV48.setAttribute('aria-hidden','false');
+ }
+ function hideDecisionV48(){if(!decisionModalV48)return;decisionModalV48.classList.remove('show');decisionModalV48.setAttribute('aria-hidden','true');decisionAcceptV48=decisionDeclineV48=decisionCancelV48=null;}
+ $v('onlineDecisionAcceptV48').addEventListener('click',async()=>{const fn=decisionAcceptV48;if(fn)await fn();});
+ $v('onlineDecisionDeclineV48').addEventListener('click',async()=>{const fn=decisionDeclineV48;if(fn)await fn();});
+ $v('onlineDecisionCancelV48').addEventListener('click',async()=>{const fn=decisionCancelV48;if(fn)await fn();});
+ function randomCopyV48(text){
+  const value=String(text||'');if(!value)return Promise.resolve(false);
+  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(value).then(()=>true).catch(()=>fallbackCopyV48(value));
+  return Promise.resolve(fallbackCopyV48(value));
+ }
+ function fallbackCopyV48(value){
+  const area=document.createElement('textarea');area.value=value;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';area.style.left='-9999px';document.body.appendChild(area);area.select();area.setSelectionRange(0,area.value.length);
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}area.remove();if(!ok){try{window.prompt('Скопируй текст:',value)}catch(e){} }return ok;
+ }
+ // Universal room-code copy: a short code is copied, never a broken wrapped label.
+ function copyRoomCodeV48(button){
+  const code=String(onlineRoomCode||'').toUpperCase();if(!code)return;
+  randomCopyV48(code).then(ok=>{const old='Код комнаты';button.textContent=ok?'Код скопирован':'Код: '+code;setTimeout(()=>{if(button.isConnected)button.textContent=old},2000);});
+ }
+ if($v('onlineInviteInGame')){$v('onlineInviteInGame').textContent='Код комнаты';$v('onlineInviteInGame').onclick=()=>copyRoomCodeV48($v('onlineInviteInGame'));}
+ if($v('onlineCopy'))$v('onlineCopy').onclick=async()=>{
+  const code=String(onlineRoomCode||'').toUpperCase();if(!code){onlineStatus('Сначала создай комнату.','bad');return;}
+  const link=location.origin+location.pathname+'?room='+encodeURIComponent(code);const ok=await randomCopyV48(link);
+  onlineStatus(ok?'Ссылка на комнату скопирована. Отправь её другу.':'Код комнаты: '+code+' — скопируй его вручную.','good');
+ };
+ const baseSetOpponentV48=setGameOpponentV37;
+ setGameOpponentV37=function(profile,waiting=false){
+  if(mode==='online'&&(!profile||waiting)){
+   const el=$v('gameOpponentStrip');if(!el)return;el.style.display='flex';el.classList.add('waiting');el.classList.remove('opponent-profile-clickable');el.replaceChildren();
+   const copy=document.createElement('span');copy.className='waiting-copy-v48';const head=document.createElement('b');head.textContent='ОЖИДАЕМ СОПЕРНИКА';const sub=document.createElement('span');sub.textContent='Комната создана · '+String(onlineRoomCode||'').toUpperCase();copy.append(head,sub);el.appendChild(copy);return;
+  }
+  baseSetOpponentV48(profile,waiting);
+  const el=$v('gameOpponentStrip');if(!el||mode!=='online'||!profile)return;
+  const copy=el.querySelector('.opponent-copy');if(copy&&profile.elo){let line=copy.querySelector('.opponent-elo-v48');if(!line){line=document.createElement('small');line.className='opponent-elo-v48';copy.appendChild(line);}line.textContent='ЭЛО '+Math.round(Number(profile.elo)||1000);}
+ };
+ // Include authenticated Supabase account IDs and rating in Realtime presence without changing the room protocol.
+ const baseAttachPresenceV48=attachAccountPresenceV46;
+ attachAccountPresenceV46=function(channel){
+  if(!channel)return channel;baseAttachPresenceV48(channel);if(channel.__accountPresenceV48)return channel;
+  const baseTrack=channel.track.bind(channel);
+  channel.track=(meta={})=>baseTrack({...meta,accountId:accountUserV41?.id||meta.accountId||null,elo:accountUserV41?accountEloCacheV48:undefined,accountRegistered:!!accountUserV41||!!meta.accountRegistered});
+  channel.__accountPresenceV48=true;return channel;
+ };
+ const basePresenceProfileV48=profileFromPresence;
+ profileFromPresence=function(meta){const p=basePresenceProfileV48(meta);return {...p,accountId:meta?.accountId||null,elo:Number.isFinite(Number(meta?.elo))?Number(meta.elo):null};};
+ const baseRoomOpponentV48=roomOpponentProfileV37;
+ roomOpponentProfileV37=function(){
+  const result=baseRoomOpponentV48();if(!result)return null;
+  const peer=onlineRoom?Object.values(onlineRoom.presenceState()).flat().find(x=>x.userId!==onlineUserId):null;
+  const otherId=onlineProfiles?Object.keys(onlineProfiles).find(id=>id!==onlineUserId):null;
+  const mapped=otherId?onlineProfiles[otherId]||{}:{};
+  return {...result,accountId:result.accountId||peer?.accountId||mapped.accountId||null,elo:result.elo??peer?.elo??mapped.elo??null,accountRegistered:!!(result.accountRegistered||peer?.accountRegistered||mapped.accountRegistered)};
+ };
+ // A stable waiting label replaces the old narrow room-code pill. Presence sync removes it as soon as the peer arrives.
+ if($v('endAgain'))$v('endAgain').textContent='Сыграть ещё';
+
+ function showDrawOfferIncomingV48(payload){
+  pendingDecisionV48={kind:'draw',payload};
+  showDecisionV48({title:'ПРЕДЛОЖЕНИЕ НИЧЬЕЙ',text:(payload?.nickname||'Соперник')+' предлагает завершить партию вничью. Принять предложение?',accept:'Принять ничью',decline:'Продолжить партию',onAccept:async()=>{
+    if(!onlineRoom||!pendingDecisionV48)return;await onlineRoom.send({type:'broadcast',event:'v48_draw_response',payload:{sender:onlineUserId,accepted:true}});pendingDecisionV48=null;hideDecisionV48();finishManualResultV37('НИЧЬЯ','Игроки согласились завершить партию вничью.',null,true,false);
+   },onDecline:async()=>{if(onlineRoom)await onlineRoom.send({type:'broadcast',event:'v48_draw_response',payload:{sender:onlineUserId,accepted:false}});pendingDecisionV48=null;hideDecisionV48();}});
+ }
+ function requestDrawV48(){
+  if(mode==='pvp'){finishManualResultV37('НИЧЬЯ','Игроки согласились завершить партию вничью.',null,true,false);return;}
+  if(mode!=='online'||!onlineRoom||!onlineOpponentConnectedV37){onlineStatus('Предложение ничьей доступно после подключения соперника.','bad');return;}
+  if(pendingDecisionV48?.kind==='draw')return;
+  pendingDecisionV48={kind:'draw-outgoing'};
+  onlineRoom.send({type:'broadcast',event:'v48_draw_offer',payload:{sender:onlineUserId,nickname:onlineProfile.nickname||'Игрок'}}).then(()=>{
+   showDecisionV48({title:'НИЧЬЯ ПРЕДЛОЖЕНА',text:'Предложение отправлено сопернику. Ждём его решения.',cancel:'Отменить предложение',onCancel:async()=>{if(onlineRoom)await onlineRoom.send({type:'broadcast',event:'v48_draw_cancel',payload:{sender:onlineUserId}});pendingDecisionV48=null;hideDecisionV48();}});
+  }).catch(err=>{pendingDecisionV48=null;onlineStatus('Не удалось отправить предложение: '+(err.message||err),'bad');});
+ }
+ if($v('offerDraw'))$v('offerDraw').onclick=requestDrawV48;
+ if($v('drawAccept'))$v('drawAccept').onclick=()=>{};if($v('drawDecline'))$v('drawDecline').onclick=()=>{};
+
+ function requestRematchV48(){
+  if(mode!=='online'||!onlineRoom){start();return;}
+  if(!onlineOpponentConnectedV37){onlineStatus('Соперник покинул комнату. Создай новую партию или вернись в меню.','bad');return;}
+  if(pendingDecisionV48?.kind==='rematch-outgoing')return;
+  pendingDecisionV48={kind:'rematch-outgoing'};
+  onlineRoom.send({type:'broadcast',event:'v48_rematch_offer',payload:{sender:onlineUserId,nickname:onlineProfile.nickname||'Игрок'}}).then(()=>{
+   showDecisionV48({title:'РЕВАНШ ПРЕДЛОЖЕН',text:'Сопернику отправлено предложение сыграть ещё одну партию. Текущая партия и её повтор останутся доступны.',cancel:'Отменить',onCancel:async()=>{if(onlineRoom)await onlineRoom.send({type:'broadcast',event:'v48_rematch_cancel',payload:{sender:onlineUserId}});pendingDecisionV48=null;hideDecisionV48();}});
+  }).catch(err=>{pendingDecisionV48=null;onlineStatus('Не удалось отправить предложение реванша: '+(err.message||err),'bad');});
+ }
+ async function beginRematchV48(){
+  if(!onlineRoom||!onlineIsHost)return;
+  pendingDecisionV48=null;manualGameResultV37=null;onlineClockStartedV37=false;onlineOpponentConnectedV37=!!roomOpponentProfileV37();hideDecisionV48();
+  $v('endModal').classList.remove('show');$v('reviewModal').classList.remove('show');
+  eloSubmittedGameV48='';start();
+  if(!onlineOpponentConnectedV37){clk.on=false;showClock();onlineStatus('Ждём соперника для новой партии…','good');return;}
+  await onlineRoom.send({type:'broadcast',event:'v48_rematch_start',payload:{sender:onlineUserId,room:onlineRoomCode,gameId:accountGameIdV41||null}});
+  onlineClockStartedV37=false;startOnlineClocksV37();await sendOnlineSnapshot(true);
+ }
+ function receiveRematchOfferV48(payload){
+  pendingDecisionV48={kind:'rematch-incoming',payload};
+  showDecisionV48({title:'НОВАЯ ПАРТИЯ?',text:(payload?.nickname||'Соперник')+' предлагает реванш. Вы останетесь в этой комнате, а текущая партия сохранится для просмотра.',accept:'Сыграть ещё',decline:'Отказаться',onAccept:async()=>{
+   if(!onlineRoom)return;await onlineRoom.send({type:'broadcast',event:'v48_rematch_response',payload:{sender:onlineUserId,accepted:true}});pendingDecisionV48=null;hideDecisionV48();
+   if(onlineIsHost)await beginRematchV48();else showDecisionV48({title:'СОПЕРНИК СОГЛАСЕН',text:'Ожидаем, пока создатель комнаты запустит новую партию.',accept:'Ожидание…',decline:'',onAccept:null,onDecline:null});
+  },onDecline:async()=>{if(onlineRoom)await onlineRoom.send({type:'broadcast',event:'v48_rematch_response',payload:{sender:onlineUserId,accepted:false}});pendingDecisionV48=null;hideDecisionV48();}});
+ }
+ if($v('endAgain'))$v('endAgain').onclick=requestRematchV48;
+ if($v('restart'))$v('restart').onclick=()=>{if(mode==='online'){if(terminal||manualGameResultV37)requestRematchV48();else onlineStatus('Во время активной онлайн-партии перезапуск отключён. После результата можно предложить реванш.','bad');}else start();};
+
+ // Attach additional Presence/Broadcast handlers to the already-connected Supabase room.
+ const baseAttachRoomHandlersV48=attachRoomV37Handlers;
+ attachRoomV37Handlers=function(){
+  baseAttachRoomHandlersV48();if(!onlineRoom||onlineRoom.__v48DecisionHandlers)return;onlineRoom.__v48DecisionHandlers=true;
+  onlineRoom.on('broadcast',{event:'v48_draw_offer'},({payload})=>{if(!payload||payload.sender===onlineUserId)return;$v('drawOfferPanel').style.display='none';showDrawOfferIncomingV48(payload);})
+   .on('broadcast',{event:'v48_draw_response'},({payload})=>{if(!payload||payload.sender===onlineUserId)return;if(payload.accepted){pendingDecisionV48=null;hideDecisionV48();finishManualResultV37('НИЧЬЯ','Игроки согласились завершить партию вничью.',null,true,false);}else{pendingDecisionV48=null;hideDecisionV48();onlineStatus('Соперник отклонил предложение ничьей.','bad');}})
+   .on('broadcast',{event:'v48_draw_cancel'},({payload})=>{if(!payload||payload.sender===onlineUserId)return;if(pendingDecisionV48?.kind==='draw'){pendingDecisionV48=null;hideDecisionV48();onlineStatus('Соперник отменил предложение ничьей.','good');}})
+   .on('broadcast',{event:'v48_rematch_offer'},({payload})=>{if(!payload||payload.sender===onlineUserId)return;receiveRematchOfferV48(payload);})
+   .on('broadcast',{event:'v48_rematch_response'},async({payload})=>{if(!payload||payload.sender===onlineUserId)return;if(payload.accepted){pendingDecisionV48=null;hideDecisionV48();if(onlineIsHost)await beginRematchV48();else showDecisionV48({title:'СОПЕРНИК СОГЛАСЕН',text:'Ожидаем, пока создатель комнаты запустит новую партию.',accept:'Ожидание…',decline:'',onAccept:null,onDecline:null});}else{pendingDecisionV48=null;hideDecisionV48();onlineStatus('Соперник отказался от реванша. Вы остались в комнате и можете посмотреть партию.','bad');}})
+   .on('broadcast',{event:'v48_rematch_cancel'},({payload})=>{if(!payload||payload.sender===onlineUserId)return;if(pendingDecisionV48?.kind==='rematch-incoming'){pendingDecisionV48=null;hideDecisionV48();onlineStatus('Соперник отменил предложение реванша.','good');}})
+   .on('broadcast',{event:'v48_rematch_start'},({payload})=>{if(!payload||payload.sender===onlineUserId)return;manualGameResultV37=null;pendingDecisionV48=null;eloSubmittedGameV48='';hideDecisionV48();$v('endModal').classList.remove('show');$v('reviewModal').classList.remove('show');});
+ };
+
+ // Replace room strip's waiting state with an intentionally compact two-line label.
+ const baseRenderOpponentV48=setGameOpponentV37;
+ setGameOpponentV37=function(profile,waiting=false){
+  if(mode==='online'&&(!profile||waiting)){
+   const el=$v('gameOpponentStrip');if(!el)return;el.style.display='flex';el.classList.add('waiting');el.classList.remove('opponent-profile-clickable');el.replaceChildren();
+   const copy=document.createElement('span');copy.className='waiting-copy-v48';const title=document.createElement('b');title.textContent='ОЖИДАЕМ СОПЕРНИКА';const sub=document.createElement('span');sub.textContent='Комната создана';copy.append(title,sub);el.appendChild(copy);return;
+  }
+  baseRenderOpponentV48(profile,waiting);
+  if(mode==='online'&&profile){const copy=$v('gameOpponentStrip')?.querySelector('.opponent-copy');if(copy&&profile.elo){let elo=copy.querySelector('.opponent-elo-v48');if(!elo){elo=document.createElement('small');elo.className='opponent-elo-v48';copy.appendChild(elo);}elo.textContent='ЭЛО '+Math.round(Number(profile.elo)||1000);}}
+ };
+
+ // Elo rating: updates only for a registered-vs-registered online match. SQL RPC waits until both players confirm the same outcome.
+ function ensureEloPanelV48(){
+  const signed=$v('accountSignedIn');if(!signed||$v('accountEloInfoV48'))return;
+  const row=document.createElement('div');row.id='accountEloInfoV48';row.innerHTML='<div><span>ОНЛАЙН-РЕЙТИНГ</span><small id="accountEloGamesV48">Рейтинговых партий: 0</small></div><b id="accountEloValueV48">1000</b>';
+  const winrate=$v('accountWinRate')?.parentElement;if(winrate)winrate.insertAdjacentElement('afterend',row);else signed.insertBefore(row,signed.firstChild);
+ }
+ function renderEloV48(){ensureEloPanelV48();if($v('accountEloValueV48'))$v('accountEloValueV48').textContent=String(Math.round(accountEloCacheV48));if($v('accountEloGamesV48'))$v('accountEloGamesV48').textContent='Рейтинговых партий: '+accountEloGamesV48;}
+ async function refreshEloV48(){
+  if(!accountUserV41||!supabaseClient){accountEloCacheV48=1000;accountEloGamesV48=0;renderEloV48();return;}
+  try{const {data,error}=await supabaseClient.from('stand_chess_ratings').select('rating,games').eq('user_id',accountUserV41.id).maybeSingle();if(error)throw error;accountEloCacheV48=Number(data?.rating)||1000;accountEloGamesV48=Number(data?.games)||0;renderEloV48();
+   const meta={userId:onlineUserId,nickname:onlineProfile.nickname,avatar:onlineProfile.avatar,waiting:!!onlineSearching,joinedAt:Date.now(),matchOptions:typeof currentMatchOptionsV37==='function'?currentMatchOptionsV37():null};if(onlineLobby)onlineLobby.track(meta).catch(()=>{});if(onlineRoom)onlineRoom.track({...meta,color:onlineColor}).catch(()=>{});
+  }catch(err){console.warn('Stand Chess Elo:',err);renderEloV48();}
+ }
+ async function recordEloV48(result){
+  if(mode!=='online'||!accountUserV41||!supabaseClient||!accountGameIdV41||eloSubmittedGameV48===accountGameIdV41||!result)return;
+  const opponent=roomOpponentProfileV37()||{};const selfId=accountUserV41.id,opponentId=opponent.accountId;
+  if(!selfId||!opponentId||selfId===opponentId||!opponent.accountRegistered)return;
+  const whiteId=onlineColor==='w'?selfId:opponentId,blackId=onlineColor==='b'?selfId:opponentId;
+  const resultCode=result.draw?'draw':result.winner==='w'?'white_win':result.winner==='b'?'black_win':null;if(!resultCode)return;
+  eloSubmittedGameV48=accountGameIdV41;
+  try{
+   const {data,error}=await supabaseClient.rpc('stand_chess_submit_elo_result',{p_game_id:accountGameIdV41,p_white_user_id:whiteId,p_black_user_id:blackId,p_result:resultCode});
+   if(error)throw error;
+   if(data?.status==='updated'){accountEloCacheV48=Number(data.rating)||accountEloCacheV48;accountEloGamesV48=Number(data.games)||accountEloGamesV48;renderEloV48();onlineStatus('Рейтинг обновлён: '+accountEloCacheV48+' ЭЛО.','good');}
+   else if(data?.status==='waiting'){onlineStatus('Результат отправлен. Ждём подтверждения второго игрока для обновления ЭЛО.','good');pollEloV48(4);}
+   else if(data?.status==='disputed'){onlineStatus('Результаты игроков не совпали — ЭЛО не изменён.','bad');}
+   else if(data?.status==='already_resolved'){await refreshEloV48();}
+  }catch(err){eloSubmittedGameV48='';console.warn('Elo result was not saved:',err);onlineStatus('Не удалось обновить ЭЛО. Проверь, выполнен ли V48_ELO_SETUP.sql.','bad');}
+ }
+ function pollEloV48(tries){if(tries<=0)return;setTimeout(async()=>{const old=accountEloCacheV48;await refreshEloV48();if(accountEloCacheV48===old)pollEloV48(tries-1);else onlineStatus('Рейтинг обновлён: '+accountEloCacheV48+' ЭЛО.','good');},2500);}
+ const baseAccountActivateV48=accountActivateSessionV41;
+ accountActivateSessionV41=async function(user){await baseAccountActivateV48(user);await refreshEloV48();};
+ const baseShowEndV48=showEndModal;
+ showEndModal=function(){const result=state?outcomeDetails(state):null;const out=baseShowEndV48.apply(this,arguments);if(mode==='online'&&result)recordEloV48(result);return out;};
+ const baseFinishManualV48=finishManualResultV37;
+ finishManualResultV37=function(title,subtitle,winner=null,draw=false,notifyPeer=true){const out=baseFinishManualV48.apply(this,arguments);if(mode==='online')recordEloV48({winner,draw});return out;};
+ const baseFlagV48=flag;
+ flag=function(color){const out=baseFlagV48.apply(this,arguments);if(mode==='online')recordEloV48({winner:other(color),draw:false});return out;};
+ const baseStartV48=start;
+ start=function(){const before=gameEpoch;const out=baseStartV48.apply(this,arguments);if(gameEpoch!==before)eloSubmittedGameV48='';return out;};
+ const baseApplySnapshotV48=applyOnlineSnapshot;
+ applyOnlineSnapshot=function(payload){const previous=accountGameIdV41;const out=baseApplySnapshotV48.apply(this,arguments);if(payload?.accountGameId&&payload.accountGameId!==previous)eloSubmittedGameV48='';return out;};
+ // Rematch keeps the same Supabase room alive; only the room host creates the next initial position.
+ if($v('back')){$v('back').addEventListener('click',()=>hideDecisionV48());}
+ // Keep the local PvP/Bot restart behaviour unchanged; online uses a consent handshake.
+ if($v('endMenu'))$v('endMenu').addEventListener('click',hideDecisionV48);
+ renderEloV48();
+})();
+</script>
+
 </body>
 </html>
