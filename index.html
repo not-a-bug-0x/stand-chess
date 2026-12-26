@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#171126">
-<title>Stand Chess — JoJo Edition V49</title>
+<title>Stand Chess — JoJo Edition V50</title>
 <style>
 :root{--green:#2e7d32;--light:#dcedc8;--dark:#689f38;--gold:#ffd600;--purple:#512da8}
 *{box-sizing:border-box} body{margin:0;padding:14px 11px 28px;min-height:100vh;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at top,#f1f8e9,#c5e1a5);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1b5e20;transition:background .5s,filter .5s}
@@ -642,7 +642,7 @@ Use music and sound files you have permission to use, especially before publishi
 -->
 
 <section id="menu" class="screen card">
-  <div style="text-align:center"><div class="logo">STAND CHESS • JOJO EDITION V49</div><h1>STAND CHESS</h1><p class="sub">BATTLE OF THE STANDS</p></div>
+  <div style="text-align:center"><div class="logo">STAND CHESS • JOJO EDITION V50</div><h1>STAND CHESS</h1><p class="sub">BATTLE OF THE STANDS</p></div>
   <button id="accountOpen" class="menu-btn account-menu-btn">Аккаунт</button>
   <button id="playMenuBtn" class="menu-btn play-menu-btn" type="button" aria-expanded="false" aria-controls="playModePanel">Играть</button>
   <div id="playModePanel" class="play-mode-panel" hidden>
@@ -735,7 +735,7 @@ Use music and sound files you have permission to use, especially before publishi
   <div id="fatal" class="hint" style="display:none;background:#ffebee;color:#b71c1c"></div>
 </section>
 <section id="game" class="screen">
-  <div class="gamebar"><button id="back" class="small">← Меню</button><div class="gamebar-actions"><button id="settingsGameBtn" class="small game-gear" aria-label="Настройки" title="Настройки">⚙</button><button id="onlineInviteInGame" class="small" type="button" style="display:none">Код комнаты</button><button id="restart" class="small">Заново</button></div><div class="gamebar-info-strip" id="gamebarInfoStrip"><div id="mode" class="mode"></div><div id="gameOpponentStrip" class="game-opponent-strip" aria-live="polite" style="display:none"></div></div></div>
+  <div class="gamebar"><button id="back" class="small">← Меню</button><div id="gameOpponentStrip" class="game-opponent-strip" aria-live="polite" style="display:none"></div><div class="gamebar-actions"><button id="settingsGameBtn" class="small game-gear" aria-label="Настройки" title="Настройки">⚙</button><button id="onlineInviteInGame" class="small" type="button" style="display:none">Код комнаты</button><button id="restart" class="small">Заново</button></div><div class="gamebar-info-strip" id="gamebarInfoStrip"><div id="mode" class="mode"></div></div></div>
   <div id="abilityPrompt" class="ability-pop" aria-live="polite"></div>
   <div id="capturesTop" class="capture-tray" aria-label="Захваченные фигуры верхней стороны"></div>
   <div class="boardwrap"><div id="board" aria-label="Шахматная доска"></div></div>
@@ -1796,7 +1796,7 @@ function scanForTranslation(root,capture=true){
 }
 function applyLanguage(language){
  activeLanguage=language==='en'?'en':'ru';cfg.lang=activeLanguage;document.documentElement.lang=activeLanguage;
- document.title='Stand Chess — JoJo Edition V49';
+ document.title='Stand Chess — JoJo Edition V50';
  scanForTranslation(document.body,false);
  const langSelect=$('cfgLanguage');if(langSelect)langSelect.value=activeLanguage;
 }
@@ -3946,6 +3946,101 @@ html body #onlineDecisionModalV48 button:focus-visible,
 html body .modal button:focus-visible:not(.cell),
 html body .archive-modal-card button:focus-visible:not(.cell){outline:2px solid #ffe18a!important;outline-offset:3px!important;}
 </style>
+
+
+<style id="v50-opponent-status-between-menu-and-actions">
+/* V50: keep room status in the free middle slot between Menu and game actions.
+   Room code is shown once in the metadata line below; waiting badge never repeats it. */
+#game .gamebar{
+ display:grid!important;
+ grid-template-columns:max-content minmax(0,1fr) max-content!important;
+ grid-template-rows:auto auto!important;
+ grid-template-areas:"back opponent actions" "info info info"!important;
+ align-items:center!important;justify-items:stretch!important;
+ gap:7px 12px!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ margin:0 0 5px!important;
+}
+#game .gamebar>#back{grid-area:back!important;justify-self:start!important;min-width:0!important;white-space:nowrap!important;}
+#game .gamebar>#gameOpponentStrip{
+ grid-area:opponent!important;justify-self:center!important;align-self:center!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+ width:fit-content!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
+ margin:0!important;padding:5px 10px!important;border:1px solid #806b86!important;border-radius:10px!important;
+ background:linear-gradient(110deg,#403048,#2d233b)!important;color:#f3dfb9!important;
+ overflow:hidden!important;white-space:nowrap!important;box-shadow:0 3px 9px #0005!important;
+}
+#game .gamebar>#gameOpponentStrip[style*="display: none"]{display:none!important;}
+#game .gamebar>#gameOpponentStrip.waiting{max-width:min(100%,260px)!important;}
+#game #gameOpponentStrip .waiting-copy-v50{
+ display:block!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;
+ white-space:nowrap!important;font-size:.72rem!important;line-height:1.2!important;font-weight:900!important;
+ letter-spacing:.015em!important;color:#f4d58d!important;
+}
+#game .gamebar>#gameOpponentStrip .opponent-avatar,
+#game .gamebar>#gameOpponentStrip .bot-stand-avatar{
+ width:29px!important;height:29px!important;flex:0 0 29px!important;border-radius:50%!important;overflow:hidden!important;
+}
+#game .gamebar>#gameOpponentStrip .opponent-copy{display:block!important;min-width:0!important;max-width:clamp(70px,18vw,180px)!important;overflow:hidden!important;}
+#game .gamebar>#gameOpponentStrip .opponent-name{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:.70rem!important;line-height:1.15!important;}
+#game .gamebar>#gameOpponentStrip .opponent-state{display:none!important;}
+#game .gamebar>.gamebar-actions{grid-area:actions!important;justify-self:end!important;display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-end!important;gap:5px!important;min-width:0!important;max-width:100%!important;}
+#game .gamebar-info-strip{
+ grid-area:info!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;min-height:29px!important;
+ padding:4px 8px!important;box-sizing:border-box!important;border:1px solid #806b86!important;border-radius:9px!important;
+ background:linear-gradient(110deg,#49364f,#30243e)!important;overflow-x:auto!important;overflow-y:hidden!important;
+ white-space:nowrap!important;scrollbar-width:none!important;
+}
+#game .gamebar-info-strip::-webkit-scrollbar{display:none!important;}
+#game .gamebar-info-strip>#mode{
+ display:block!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;
+ margin:0!important;padding:0!important;text-align:center!important;white-space:nowrap!important;
+ overflow:visible!important;overflow-wrap:normal!important;word-break:normal!important;
+ color:#f1d8a4!important;font-size:.69rem!important;line-height:1.2!important;letter-spacing:.015em!important;
+}
+@media(max-width:600px){
+ #game .gamebar{grid-template-columns:max-content minmax(0,1fr) max-content!important;gap:5px 6px!important;}
+ #game .gamebar>#back{font-size:.68rem!important;padding:6px 7px!important;}
+ #game .gamebar>.gamebar-actions{gap:4px!important;}
+ #game .gamebar>.gamebar-actions .small{font-size:.62rem!important;padding:5px 6px!important;min-height:32px!important;height:32px!important;}
+ #game .gamebar>.gamebar-actions .game-gear{width:31px!important;min-width:31px!important;flex:0 0 31px!important;}
+ #game .gamebar>#gameOpponentStrip{max-width:100%!important;padding:4px 6px!important;}
+ #game #gameOpponentStrip .waiting-copy-v50{font-size:.60rem!important;}
+ #game .gamebar>#gameOpponentStrip .opponent-avatar,
+ #game .gamebar>#gameOpponentStrip .bot-stand-avatar{width:23px!important;height:23px!important;flex-basis:23px!important;}
+ #game .gamebar>#gameOpponentStrip .opponent-copy{max-width:clamp(55px,18vw,105px)!important;}
+ #game .gamebar>#gameOpponentStrip .opponent-name{font-size:.60rem!important;}
+ #game .gamebar-info-strip{min-height:26px!important;padding:4px 6px!important;}
+ #game .gamebar-info-strip>#mode{font-size:.61rem!important;}
+}
+@media(max-width:370px){
+ #game .gamebar{gap:4px!important;}
+ #game .gamebar>#back{font-size:.60rem!important;padding:5px!important;}
+ #game .gamebar>.gamebar-actions .small{font-size:.57rem!important;padding:4px 5px!important;}
+ #game #gameOpponentStrip .waiting-copy-v50{font-size:.55rem!important;}
+}
+</style>
+<script id="v50-opponent-waiting-label">
+(function(){
+ 'use strict';
+ const el=document.getElementById('gameOpponentStrip');
+ const previous=typeof setGameOpponentV37==='function'?setGameOpponentV37:null;
+ if(typeof previous!=='function'||!el)return;
+ setGameOpponentV37=function(profile,waiting=false){
+  const name=String(profile?.nickname||'').trim();
+  // Some older V37 room profiles encoded the wait text together with the room code.
+  // Convert those stale placeholder profiles into a true waiting state.
+  const isOldWaiting=/^ожидани[еяе]\b/i.test(name)||/^waiting\b/i.test(name);
+  if(mode==='online'&&(!profile||waiting||isOldWaiting)){
+   el.style.display='flex';el.classList.add('waiting');el.classList.remove('opponent-profile-clickable');
+   el.replaceChildren();
+   const label=document.createElement('span');label.className='waiting-copy-v50';label.textContent='ОЖИДАЕМ СОПЕРНИКА';el.appendChild(label);
+   return;
+  }
+  previous(profile,waiting);
+ };
+})();
+</script>
 
 </body>
 </html>
