@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#171126">
-<title>Stand Chess — JoJo Edition V47</title>
+<title>Stand Chess — JoJo Edition V49</title>
 <style>
 :root{--green:#2e7d32;--light:#dcedc8;--dark:#689f38;--gold:#ffd600;--purple:#512da8}
 *{box-sizing:border-box} body{margin:0;padding:14px 11px 28px;min-height:100vh;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at top,#f1f8e9,#c5e1a5);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1b5e20;transition:background .5s,filter .5s}
@@ -642,7 +642,7 @@ Use music and sound files you have permission to use, especially before publishi
 -->
 
 <section id="menu" class="screen card">
-  <div style="text-align:center"><div class="logo">STAND CHESS • JOJO EDITION V47</div><h1>STAND CHESS</h1><p class="sub">BATTLE OF THE STANDS</p></div>
+  <div style="text-align:center"><div class="logo">STAND CHESS • JOJO EDITION V49</div><h1>STAND CHESS</h1><p class="sub">BATTLE OF THE STANDS</p></div>
   <button id="accountOpen" class="menu-btn account-menu-btn">Аккаунт</button>
   <button id="playMenuBtn" class="menu-btn play-menu-btn" type="button" aria-expanded="false" aria-controls="playModePanel">Играть</button>
   <div id="playModePanel" class="play-mode-panel" hidden>
@@ -735,7 +735,7 @@ Use music and sound files you have permission to use, especially before publishi
   <div id="fatal" class="hint" style="display:none;background:#ffebee;color:#b71c1c"></div>
 </section>
 <section id="game" class="screen">
-  <div class="gamebar"><button id="back" class="small">← Меню</button><div id="mode" class="mode"></div><div id="gameOpponentStrip" class="game-opponent-strip" aria-live="polite" style="display:none"></div><div class="gamebar-actions"><button id="settingsGameBtn" class="small game-gear" aria-label="Настройки" title="Настройки">⚙</button><button id="onlineInviteInGame" class="small" type="button" style="display:none">Код комнаты</button><button id="restart" class="small">Заново</button></div></div>
+  <div class="gamebar"><button id="back" class="small">← Меню</button><div class="gamebar-actions"><button id="settingsGameBtn" class="small game-gear" aria-label="Настройки" title="Настройки">⚙</button><button id="onlineInviteInGame" class="small" type="button" style="display:none">Код комнаты</button><button id="restart" class="small">Заново</button></div><div class="gamebar-info-strip" id="gamebarInfoStrip"><div id="mode" class="mode"></div><div id="gameOpponentStrip" class="game-opponent-strip" aria-live="polite" style="display:none"></div></div></div>
   <div id="abilityPrompt" class="ability-pop" aria-live="polite"></div>
   <div id="capturesTop" class="capture-tray" aria-label="Захваченные фигуры верхней стороны"></div>
   <div class="boardwrap"><div id="board" aria-label="Шахматная доска"></div></div>
@@ -1796,7 +1796,7 @@ function scanForTranslation(root,capture=true){
 }
 function applyLanguage(language){
  activeLanguage=language==='en'?'en':'ru';cfg.lang=activeLanguage;document.documentElement.lang=activeLanguage;
- document.title='Stand Chess — JoJo Edition V47';
+ document.title='Stand Chess — JoJo Edition V49';
  scanForTranslation(document.body,false);
  const langSelect=$('cfgLanguage');if(langSelect)langSelect.value=activeLanguage;
 }
@@ -3550,7 +3550,7 @@ button:not(.cell)[aria-pressed="true"],button:not(.cell)[aria-expanded="true"]{
  setGameOpponentV37=function(profile,waiting=false){
   if(mode==='online'&&(!profile||waiting)){
    const el=$v('gameOpponentStrip');if(!el)return;el.style.display='flex';el.classList.add('waiting');el.classList.remove('opponent-profile-clickable');el.replaceChildren();
-   const copy=document.createElement('span');copy.className='waiting-copy-v48';const head=document.createElement('b');head.textContent='ОЖИДАЕМ СОПЕРНИКА';const sub=document.createElement('span');sub.textContent='Комната создана · '+String(onlineRoomCode||'').toUpperCase();copy.append(head,sub);el.appendChild(copy);return;
+   const copy=document.createElement('span');copy.className='waiting-copy-v49';copy.textContent='ОЖИДАЕМ СОПЕРНИКА';el.appendChild(copy);return;
   }
   baseSetOpponentV48(profile,waiting);
   const el=$v('gameOpponentStrip');if(!el||mode!=='online'||!profile)return;
@@ -3641,7 +3641,7 @@ button:not(.cell)[aria-pressed="true"],button:not(.cell)[aria-expanded="true"]{
  setGameOpponentV37=function(profile,waiting=false){
   if(mode==='online'&&(!profile||waiting)){
    const el=$v('gameOpponentStrip');if(!el)return;el.style.display='flex';el.classList.add('waiting');el.classList.remove('opponent-profile-clickable');el.replaceChildren();
-   const copy=document.createElement('span');copy.className='waiting-copy-v48';const title=document.createElement('b');title.textContent='ОЖИДАЕМ СОПЕРНИКА';const sub=document.createElement('span');sub.textContent='Комната создана';copy.append(title,sub);el.appendChild(copy);return;
+   const copy=document.createElement('span');copy.className='waiting-copy-v49';copy.textContent='ОЖИДАЕМ СОПЕРНИКА';el.appendChild(copy);return;
   }
   baseRenderOpponentV48(profile,waiting);
   if(mode==='online'&&profile){const copy=$v('gameOpponentStrip')?.querySelector('.opponent-copy');if(copy&&profile.elo){let elo=copy.querySelector('.opponent-elo-v48');if(!elo){elo=document.createElement('small');elo.className='opponent-elo-v48';copy.appendChild(elo);}elo.textContent='ЭЛО '+Math.round(Number(profile.elo)||1000);}}
@@ -3696,6 +3696,256 @@ button:not(.cell)[aria-pressed="true"],button:not(.cell)[aria-expanded="true"]{
  renderEloV48();
 })();
 </script>
+
+
+<style id="v49-uniform-buttons-and-single-online-status">
+/* V49: every ordinary control starts in the same calm purple state.
+   Color appears only while hovered (mouse/trackpad) or pressed. */
+:root{--v49-button-bg:#5b32a3;--v49-button-border:#7656aa;--v49-button-gold:#f5d76e;--v49-button-hover:linear-gradient(110deg,#265f6a,#3c285b 56%,#9b6b35)}
+/* Main menu: explicitly neutralise persistent special colours and selected gradients. */
+#menu button.menu-btn,
+#menu button.menu-btn.online-menu-btn,
+#menu button.menu-btn.play-menu-btn,
+#menu button.menu-btn.account-menu-btn,
+#menu button.menu-btn.mode-active,
+#playModePanel button.menu-btn,
+#playModePanel button.menu-btn.mode-active,
+#menu button.small,
+#menu .play-mode-panel button,
+#setup button,
+#onlinePanel button,
+#accountPanel button,
+#game button.small,
+#game .gamebar button.small,
+#game .gamebar .gamebar-actions button.small,
+#game .gamebar .gamebar-actions button#onlineInviteInGame,
+#game .panel button:not(.cell),
+#game .ability button:not(.cell),
+.modal button:not(.cell),
+#docModal button:not(.cell),
+#cfgModal button:not(.cell),
+.archive-modal-card button:not(.cell){
+ background:var(--v49-button-bg)!important;
+ background-image:none!important;
+ color:#fff!important;
+ border:1px solid var(--v49-button-border)!important;
+ border-bottom:3px solid var(--v49-button-gold)!important;
+ box-shadow:0 4px 12px #0006!important;
+ text-shadow:none!important;
+ filter:none!important;
+ transform:none!important;
+ transition:background .14s ease,background-image .14s ease,border-color .14s ease,box-shadow .14s ease,filter .14s ease,transform .14s ease!important;
+ -webkit-tap-highlight-color:transparent!important;
+}
+/* Active/selected is indicated with a restrained outline, not a permanently coloured fill. */
+#menu button.menu-btn.mode-active,
+#playModePanel button.menu-btn.mode-active,
+#setup button.selected,
+#setup button.active,
+#setup button.bot-level-choice.active,
+#game button.selected:not(.cell),
+#game button.active:not(.cell),
+#game button.clock-preset.selected,
+#onlinePanel button.selected,
+#accountPanel button.selected,
+.modal button.selected:not(.cell),
+.archive-modal-card button.selected:not(.cell){
+ background:var(--v49-button-bg)!important;
+ background-image:none!important;
+ border-color:#e8c879!important;
+ box-shadow:inset 0 0 0 1px #e8c87955,0 4px 12px #0006!important;
+ filter:none!important;transform:none!important;
+}
+@media(hover:hover) and (pointer:fine){
+ #menu button.menu-btn:hover,
+ #menu button.small:hover,
+ #playModePanel button:hover,
+ #setup button:hover,
+ #onlinePanel button:hover,
+ #accountPanel button:hover,
+ #game button.small:hover,
+ #game .panel button:not(.cell):hover,
+ #game .ability button:not(.cell):hover,
+ .modal button:not(.cell):hover,
+ #docModal button:not(.cell):hover,
+ #cfgModal button:not(.cell):hover,
+ .archive-modal-card button:not(.cell):hover{
+  background:var(--v49-button-hover)!important;
+  background-image:var(--v49-button-hover)!important;
+  border-color:#f1d58b!important;
+  color:#fff6dd!important;
+  box-shadow:0 0 0 1px #f1d58b55,0 6px 17px #06030eb8!important;
+  filter:brightness(1.08)!important;
+  transform:translateY(-1px)!important;
+ }
+}
+#menu button:focus-visible:not(.cell),
+#playModePanel button:focus-visible,
+#setup button:focus-visible,
+#onlinePanel button:focus-visible,
+#accountPanel button:focus-visible,
+#game button:focus-visible:not(.cell),
+.modal button:focus-visible:not(.cell),
+#docModal button:focus-visible:not(.cell),
+#cfgModal button:focus-visible:not(.cell),
+.archive-modal-card button:focus-visible:not(.cell){outline:2px solid #ffe18a!important;outline-offset:3px!important;}
+#menu button:active:not(.cell),
+#playModePanel button:active,
+#setup button:active,
+#onlinePanel button:active,
+#accountPanel button:active,
+#game button:active:not(.cell),
+.modal button:active:not(.cell),
+#docModal button:active:not(.cell),
+#cfgModal button:active:not(.cell),
+.archive-modal-card button:active:not(.cell){
+ background:var(--v49-button-hover)!important;background-image:var(--v49-button-hover)!important;
+ border-color:#ffe18a!important;filter:brightness(.98)!important;
+ transform:translateY(2px) scale(.995)!important;
+ box-shadow:0 1px 4px #0008!important;
+}
+/* Explicitly neutralise the V47/V48 generic persistent ACTIVE/SELECTED gradient. */
+html body button:not(.cell).mode-active,
+html body button:not(.cell).active,
+html body button:not(.cell).selected,
+html body button:not(.cell)[aria-pressed="true"],
+html body button:not(.cell)[aria-expanded="true"]{
+ background:var(--v49-button-bg)!important;background-image:none!important;
+ color:#fff!important;filter:none!important;transform:none!important;
+ border-color:var(--v49-button-border)!important;outline:none!important;outline-offset:0!important;
+ box-shadow:0 4px 12px #0006!important;
+}
+html body #menu button.menu-btn.mode-active,
+html body #menu button.menu-btn.online-menu-btn,
+html body #menu button.menu-btn.play-menu-btn,
+html body #playModePanel button.menu-btn.mode-active{
+ background:var(--v49-button-bg)!important;background-image:none!important;
+ border:1px solid var(--v49-button-border)!important;border-bottom:3px solid var(--v49-button-gold)!important;
+ box-shadow:0 4px 12px #0006!important;filter:none!important;transform:none!important;
+}
+html body #onlineDecisionModalV48 button{
+ background:var(--v49-button-bg)!important;background-image:none!important;color:#fff!important;
+ border:1px solid var(--v49-button-border)!important;border-bottom:3px solid var(--v49-button-gold)!important;
+ box-shadow:0 4px 12px #0006!important;filter:none!important;transform:none!important;
+}
+@media(hover:hover) and (pointer:fine){
+ html body #playModePanel button.menu-btn:hover,
+ html body #onlineDecisionModalV48 button:hover{
+  background:var(--v49-button-hover)!important;background-image:var(--v49-button-hover)!important;
+  border-color:#f1d58b!important;filter:brightness(1.08)!important;transform:translateY(-1px)!important;
+  box-shadow:0 0 0 1px #f1d58b55,0 6px 17px #06030eb8!important;
+ }
+}
+html body #menu button.menu-btn.online-menu-btn:active,
+html body #menu button.menu-btn.play-menu-btn:active,
+html body #menu button.menu-btn.account-menu-btn:active,
+html body #menu button.menu-btn.mode-active:active,
+html body #playModePanel button.menu-btn:active,
+html body #onlineDecisionModalV48 button:active{
+ background:var(--v49-button-hover)!important;background-image:var(--v49-button-hover)!important;
+ border-color:#ffe18a!important;filter:brightness(.98)!important;transform:translateY(2px) scale(.995)!important;
+ box-shadow:0 1px 4px #0008!important;
+}
+/* Small pagination dots stay dots, not full-size purple buttons. */
+.archive-dots button{background:#806b8c!important;border:0!important;box-shadow:none!important;transform:none!important;}
+.archive-dots button.active{background:#f1d17c!important;box-shadow:0 0 9px #f1d17c!important;}
+
+/* One unified information row directly below the game controls. */
+#game .gamebar{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) auto!important;
+ grid-template-rows:auto auto!important;
+ grid-template-areas:"back actions" "info info"!important;
+ align-items:center!important;gap:6px 8px!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ margin:0 0 5px!important;
+}
+#game .gamebar>#back{grid-area:back!important;justify-self:start!important;min-width:0!important;white-space:nowrap!important;}
+#game .gamebar>.gamebar-actions{grid-area:actions!important;justify-self:end!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-end!important;gap:5px!important;min-width:0!important;max-width:100%!important;}
+#game .gamebar-info-strip{
+ grid-area:info!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ flex-wrap:nowrap!important;gap:10px!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ min-height:34px!important;padding:6px 10px!important;box-sizing:border-box!important;
+ border:1px solid #806b86!important;border-radius:11px!important;
+ background:linear-gradient(110deg,#49364f,#30243e)!important;color:#f0e2ce!important;
+ overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;scrollbar-width:none!important;
+}
+#game .gamebar-info-strip::-webkit-scrollbar{display:none!important;}
+#game .gamebar-info-strip>#mode{
+ display:block!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;
+ margin:0!important;padding:0!important;text-align:left!important;white-space:nowrap!important;
+ overflow:visible!important;overflow-wrap:normal!important;word-break:normal!important;
+ color:#f1d8a4!important;font-size:.70rem!important;line-height:1.2!important;letter-spacing:.015em!important;
+}
+#game .gamebar-info-strip>#gameOpponentStrip{
+ display:flex;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;gap:6px!important;
+ width:auto!important;min-width:0!important;max-width:none!important;min-height:0!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;
+ color:#f5e8d2!important;overflow:visible!important;box-shadow:none!important;
+}
+#game .gamebar-info-strip>#gameOpponentStrip:empty{display:none!important;}
+#game #gameOpponentStrip .waiting-copy-v49{display:inline!important;white-space:nowrap!important;font-size:.68rem!important;line-height:1.2!important;font-weight:900!important;color:#f4d58d!important;}
+#game #gameOpponentStrip.waiting{opacity:1!important;}
+#game .gamebar-info-strip #gameOpponentStrip .opponent-avatar,
+#game .gamebar-info-strip #gameOpponentStrip .bot-stand-avatar{width:25px!important;height:25px!important;flex:0 0 25px!important;}
+#game .gamebar-info-strip #gameOpponentStrip .opponent-copy{max-width:180px!important;min-width:0!important;}
+#game .gamebar-info-strip #gameOpponentStrip .opponent-name{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:.68rem!important;}
+#game .gamebar-info-strip #gameOpponentStrip .opponent-state{display:none!important;}
+@media(max-width:430px){
+ #game .gamebar{gap:5px 6px!important;}
+ #game .gamebar>.gamebar-actions{gap:4px!important;}
+ #game .gamebar>.gamebar-actions .small{font-size:.62rem!important;padding:5px 6px!important;min-height:32px!important;height:32px!important;}
+ #game .gamebar>.gamebar-actions .game-gear{width:31px!important;min-width:31px!important;flex-basis:31px!important;}
+ #game .gamebar-info-strip{justify-content:flex-start!important;gap:8px!important;min-height:31px!important;padding:5px 8px!important;}
+ #game .gamebar-info-strip>#mode{font-size:.62rem!important;}
+ #game #gameOpponentStrip .waiting-copy-v49{font-size:.61rem!important;}
+ #game .gamebar-info-strip #gameOpponentStrip .opponent-avatar,
+ #game .gamebar-info-strip #gameOpponentStrip .bot-stand-avatar{width:22px!important;height:22px!important;flex-basis:22px!important;}
+}
+</style>
+
+
+<style id="v49-selected-button-hover-priority">
+/* A selected/toggled button is still neutral until the pointer is over it or it is pressed. */
+@media(hover:hover) and (pointer:fine){
+ html body button:not(.cell).mode-active:hover,
+ html body button:not(.cell).active:hover,
+ html body button:not(.cell).selected:hover,
+ html body button:not(.cell)[aria-pressed="true"]:hover,
+ html body button:not(.cell)[aria-expanded="true"]:hover,
+ html body #menu button.menu-btn.mode-active:hover,
+ html body #menu button.menu-btn.online-menu-btn:hover,
+ html body #menu button.menu-btn.play-menu-btn:hover,
+ html body #menu button.menu-btn.account-menu-btn:hover,
+ html body #playModePanel button.menu-btn.mode-active:hover{
+  background:var(--v49-button-hover)!important;background-image:var(--v49-button-hover)!important;
+  border-color:#ffe18a!important;color:#fff6dd!important;filter:brightness(1.08)!important;
+  transform:translateY(-1px)!important;box-shadow:0 0 0 1px #f1d58b55,0 6px 17px #06030eb8!important;
+ }
+}
+html body button:not(.cell).mode-active:active,
+html body button:not(.cell).active:active,
+html body button:not(.cell).selected:active,
+html body button:not(.cell)[aria-pressed="true"]:active,
+html body button:not(.cell)[aria-expanded="true"]:active{
+ background:var(--v49-button-hover)!important;background-image:var(--v49-button-hover)!important;
+ border-color:#ffe18a!important;color:#fff6dd!important;filter:brightness(.98)!important;
+ transform:translateY(2px) scale(.995)!important;box-shadow:0 1px 4px #0008!important;
+}
+</style>
+
+
+<style id="v49-final-keyboard-focus">
+html body #menu button:focus-visible:not(.cell),
+html body #playModePanel button:focus-visible,
+html body #setup button:focus-visible,
+html body #onlinePanel button:focus-visible,
+html body #accountPanel button:focus-visible,
+html body #game button:focus-visible:not(.cell),
+html body #onlineDecisionModalV48 button:focus-visible,
+html body .modal button:focus-visible:not(.cell),
+html body .archive-modal-card button:focus-visible:not(.cell){outline:2px solid #ffe18a!important;outline-offset:3px!important;}
+</style>
 
 </body>
 </html>
